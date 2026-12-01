@@ -547,10 +547,6 @@
         'ccw': 'cw',
         'outward': 'inward',
         'inward': 'outward',
-        'vertical-inward': 'vertical-outward',
-        'vertical-outward': 'vertical-inward',
-        'horizontal-inward': 'horizontal-outward',
-        'horizontal-outward': 'horizontal-inward',
         'stretch-v': 'stretch-h',
         'stretch-h': 'stretch-v',
         'alt-cols': 'alt-cols',
@@ -565,11 +561,11 @@
         'bottom-right': 'top-left'
       };
 
-      const AXIS_RIM_SIDES = {
-        'vertical-inward': 'top',
-        'vertical-outward': 'top',
-        'horizontal-inward': 'left',
-        'horizontal-outward': 'left'
+      const AXIS_MOTIONS = {
+        'vertical-inward': { vertical: true, inward: true },
+        'vertical-outward': { vertical: true, inward: false },
+        'horizontal-inward': { vertical: false, inward: true },
+        'horizontal-outward': { vertical: false, inward: false }
       };
 
       const MOTION_LABELS = {
@@ -745,7 +741,7 @@
       }
 
       function usesReversedRimPhase() {
-        return !AXIS_RIM_SIDES[state.motion] && state.motion !== 'alt-cols' && state.motion !== 'alt-rows';
+        return state.motion !== 'alt-cols' && state.motion !== 'alt-rows';
       }
 
       function evalUnifiedQuadrature() {
@@ -1066,6 +1062,15 @@
         drawEdgeStrips(OPPOSITE_EDGES[side], x, y, w, h, t, color);
       }
 
+      function axisDirection(motion, dx, dy) {
+        const distance = motion.vertical ? dy : dx;
+        if (Math.abs(distance) < 1e-9) return null;
+
+        const negative = (distance < 0) !== motion.inward;
+        if (motion.vertical) return negative ? 'top' : 'bottom';
+        return negative ? 'left' : 'right';
+      }
+
       function taperedRadius(u, centerRadius, minRadius) {
         if (u === 1) return minRadius;
         if (state.taperCurve === 'exponential') return centerRadius * (minRadius / centerRadius) ** u;
@@ -1153,6 +1158,7 @@
 
         const count = outerCount();
         const motion = state.motion;
+        const axisMotion = AXIS_MOTIONS[motion];
         const halfSpan = Math.PI * 0.46;
         const quarterSpan = Math.PI * 0.24;
 
@@ -1183,6 +1189,7 @@
           const r = radius * radiusMultiplier - radiusInset;
           const cx = centerX + Math.cos(theta) * distance;
           const cy = centerY + Math.sin(theta) * distance;
+          const rimMotion = axisMotion ? axisDirection(axisMotion, cx - centerX, cy - centerY) : motion;
           const rimThickness = Math.min(state.edgeThickness * 1.2, r * 0.42);
           const arcRadius = r - rimThickness * 0.5;
 
@@ -1195,7 +1202,7 @@
             // Central anchor circle: rotary motions map cleanly to cardinal/radial symmetry
             if (motion === 'cw') leadAngle = 0;
             else if (motion === 'ccw') leadAngle = Math.PI;
-            else if (motion in DIRECTION_ANGLES) leadAngle = DIRECTION_ANGLES[motion];
+            else if (rimMotion in DIRECTION_ANGLES) leadAngle = DIRECTION_ANGLES[rimMotion];
           } else if (motion === 'cw') {
             leadAngle = theta + Math.PI / 2;
           } else if (motion === 'ccw') {
@@ -1210,8 +1217,8 @@
           } else if (motion === 'stretch-h') {
             // Global horizontal stretch / vertical compression vector field: (+cos θ, -sin θ)
             leadAngle = Math.atan2(-Math.sin(theta), Math.cos(theta));
-          } else if (motion in DIRECTION_ANGLES) {
-            leadAngle = DIRECTION_ANGLES[motion];
+          } else if (rimMotion in DIRECTION_ANGLES) {
+            leadAngle = DIRECTION_ANGLES[rimMotion];
           }
 
           const trailAngle = leadAngle + Math.PI;
@@ -1222,6 +1229,7 @@
             r,
             rimThickness,
             arcRadius,
+            hasRim: rimMotion !== null,
             leadStart: leadAngle - halfSpan,
             leadEnd: leadAngle + halfSpan,
             trailStart: trailAngle - halfSpan,
@@ -1273,14 +1281,7 @@
         ctx.fill();
 
         ctx.lineCap = 'butt';
-        const axisSide = AXIS_RIM_SIDES[motion];
-        if (axisSide) {
-          const angle = axisSide === 'top' ? -Math.PI / 2 : 0;
-          const color = motion.endsWith('-inward') ? q.leadHex : q.trailHex;
-          for (const node of nodes) {
-            drawCircleAxis(node, angle, color);
-          }
-        } else if (motion === 'stretch-v' || motion === 'stretch-h') {
+        if (motion === 'stretch-v' || motion === 'stretch-h') {
           // Central anchor circle gets local vertical/horizontal stretch arcs
           const cNode = nodes[0];
           if (cNode) {
@@ -1347,6 +1348,7 @@
           ctx.beginPath();
           for (let i = startIdx; i < len; i++) {
             const n = nodes[i];
+            if (!n.hasRim) continue;
             ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
             ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
           }
@@ -1357,6 +1359,7 @@
           ctx.beginPath();
           for (let i = startIdx; i < len; i++) {
             const n = nodes[i];
+            if (!n.hasRim) continue;
             ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
             ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
           }
@@ -1380,11 +1383,12 @@
         ctx.stroke();
       }
 
-      function drawCheckerboard(originX, originY, boardSize, mirrorBothAxes) {
+      function drawCheckerboard(originX, originY, boardSize, mirrorBothAxes, centerX, centerY) {
         const n = state.gridCount;
         const cellSize = boardSize / n;
         const q = evalUnifiedQuadrature();
         const t = Math.max(1, Math.min(state.edgeThickness, Math.floor(cellSize * 0.25)));
+        const axisMotion = AXIS_MOTIONS[state.motion];
 
         const baseSide = mirrorBothAxes
           ? (MIRROR_EDGES[state.motion] || state.motion)
@@ -1419,7 +1423,10 @@
             ctx.fillRect(x, y, w, h);
 
             let tileSide = baseSide;
-            if (['cw', 'ccw', 'inward', 'outward'].includes(baseSide)) {
+            if (axisMotion) {
+              tileSide = axisDirection(axisMotion, x + w / 2 - centerX, y + h / 2 - centerY);
+              if (!tileSide) continue;
+            } else if (['cw', 'ccw', 'inward', 'outward'].includes(baseSide)) {
               const theta = Math.atan2(row + 0.5 - n / 2, col + 0.5 - n / 2);
               const offset = {cw: Math.PI / 2, ccw: -Math.PI / 2, inward: Math.PI, outward: 0}[baseSide];
               const sector = (Math.round((theta + offset) / (Math.PI / 4)) + 8) % 8;
@@ -1432,11 +1439,7 @@
               if (mirrorBothAxes) tileSide = OPPOSITE_EDGES[tileSide];
             }
 
-            const axisSide = AXIS_RIM_SIDES[tileSide];
-            if (axisSide) {
-              const color = tileSide.endsWith('-inward') ? q.leadHex : q.trailHex;
-              drawOppositeEdgeStrips(axisSide, x, y, w, h, t, color);
-            } else if (tileSide === 'stretch-v' || tileSide === 'stretch-h') {
+            if (tileSide === 'stretch-v' || tileSide === 'stretch-h') {
               const horizontalColor = tileSide === 'stretch-v' ? q.leadHex : q.trailHex;
               const verticalColor = tileSide === 'stretch-v' ? q.trailHex : q.leadHex;
               drawOppositeEdgeStrips('left', x, y, w, h, t, horizontalColor);
@@ -1495,8 +1498,8 @@
 
           const rightX = startX + boardSize + gap;
           const bottomY = startY + boardSize;
-          drawCheckerboard(startX, startY, boardSize, false);
-          drawCheckerboard(rightX, startY, boardSize, true);
+          drawCheckerboard(startX, startY, boardSize, false, centerX, centerY);
+          drawCheckerboard(rightX, startY, boardSize, true, centerX, centerY);
           drawReferencePins([
             [startX, startY], [startX + boardSize, startY],
             [startX, bottomY], [startX + boardSize, bottomY],
