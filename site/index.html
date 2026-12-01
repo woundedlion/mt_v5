@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edge-Induced Apparent Motion Lab</title>
+  <style>*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.bottom-3{bottom:.75rem}.left-3{left:.75rem}.right-3{right:.75rem}.top-3{top:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:.125rem;margin-bottom:.125rem}.my-1{margin-top:.25rem;margin-bottom:.25rem}.-mt-1{margin-top:-.25rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-8{height:2rem}.h-px{height:1px}.min-h-\[380px\]{min-height:380px}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-8{width:2rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-\[240px\]{max-width:240px}.flex-1{flex:1 1 0%}.shrink{flex-shrink:1}.grow{flex-grow:1}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-amber-500\/30{border-color:#f59e0b4d}.border-emerald-500\/30{border-color:#10b9814d}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-sky-500\/50{border-color:#0ea5e980}.border-white\/10{border-color:#ffffff1a}.border-white\/20{border-color:#fff3}.border-white\/25{border-color:#ffffff40}.border-white\/30{border-color:#ffffff4d}.border-zinc-700{--tw-border-opacity:1;border-color:rgb(63 63 70/var(--tw-border-opacity,1))}.border-zinc-800{--tw-border-opacity:1;border-color:rgb(39 39 42/var(--tw-border-opacity,1))}.border-zinc-800\/80{border-color:#27272acc}.bg-\[\#808080\]{--tw-bg-opacity:1;background-color:rgb(128 128 128/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500\/15{background-color:#f59e0b26}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/15{background-color:#10b98126}.bg-sky-500\/20{background-color:#0ea5e933}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-sky-600\/30{background-color:#0284c74d}.bg-zinc-800{--tw-bg-opacity:1;background-color:rgb(39 39 42/var(--tw-bg-opacity,1))}.bg-zinc-800\/80{background-color:#27272acc}.bg-zinc-800\/90{background-color:#27272ae6}.bg-zinc-900{--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1))}.bg-zinc-900\/60{background-color:#18181b99}.bg-zinc-900\/90{background-color:#18181be6}.bg-zinc-950{--tw-bg-opacity:1;background-color:rgb(9 9 11/var(--tw-bg-opacity,1))}.bg-zinc-950\/80{background-color:#09090bcc}.bg-zinc-950\/85{background-color:#09090bd9}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:#38bdf800 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-zinc-100{--tw-text-opacity:1;color:rgb(244 244 245/var(--tw-text-opacity,1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231/var(--tw-text-opacity,1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216/var(--tw-text-opacity,1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170/var(--tw-text-opacity,1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122/var(--tw-text-opacity,1))}.text-zinc-600{--tw-text-opacity:1;color:rgb(82 82 91/var(--tw-text-opacity,1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px #00000040;--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 #0000000d;--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 #0000000d;--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-sky-500\/30 ::-moz-selection{background-color:#0ea5e94d}.selection\:bg-sky-500\/30 ::selection{background-color:#0ea5e94d}.selection\:bg-sky-500\/30::-moz-selection{background-color:#0ea5e94d}.selection\:bg-sky-500\/30::selection{background-color:#0ea5e94d}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.hover\:bg-sky-600\/40:hover{background-color:#0284c766}.hover\:bg-zinc-700:hover{--tw-bg-opacity:1;background-color:rgb(63 63 70/var(--tw-bg-opacity,1))}.hover\:bg-zinc-700\/80:hover{background-color:#3f3f46cc}.hover\:bg-zinc-700\/90:hover{background-color:#3f3f46e6}.hover\:text-zinc-200:hover{--tw-text-opacity:1;color:rgb(228 228 231/var(--tw-text-opacity,1))}.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid #0000;outline-offset:2px}@media (min-width:640px){.sm\:block{display:block}.sm\:min-h-\[480px\]{min-height:480px}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}@media (min-width:1280px){.xl\:col-span-4{grid-column:span 4/span 4}.xl\:col-span-8{grid-column:span 8/span 8}}</style>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .font-mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    input[type="range"] {
+      accent-color: #38bdf8;
+    }
+    .edge-btn-active {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-sky-500/30">
+
+  <!-- Top Navigation / Header -->
+  <header class="border-b border-zinc-800/80 bg-zinc-900/90 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-inner">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 4 A8 8 0 0 1 20 12" stroke="#facc15" stroke-width="3.5" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white">Edge-Induced Apparent Motion Lab</h1>
+        <p class="text-xs text-zinc-400 hidden sm:block">Unified 4-stroke luminance + hue + surround quadrature experiment</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 text-xs font-mono-code">
+      <span class="px-2.5 py-1 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-300">
+        Surround: <span id="bgHexBadge" class="text-zinc-100 font-semibold">#808080</span>
+      </span>
+      <span id="statusBadge" class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        RUNNING
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+
+    <!-- Left/Top: Stimulus Canvas Viewport -->
+    <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-3">
+      <div id="canvasContainer" class="relative rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl bg-[#808080] flex-1 min-h-[380px] sm:min-h-[480px] flex items-center justify-center">
+        <canvas id="illusionCanvas" style="display:block;width:100%;height:100%;"></canvas>
+
+        <!-- Subtle Telemetry Overlay -->
+        <div class="absolute top-3 left-3 pointer-events-none flex flex-wrap gap-2">
+          <div id="gridTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
+            Spiral (145 Circles)
+          </div>
+          <div id="frameTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
+            Beat 1/8 • 4.0 Hz
+          </div>
+        </div>
+
+        <!-- Bottom Color Swatch Telemetry -->
+        <div class="absolute bottom-3 left-3 right-3 pointer-events-none flex flex-wrap items-center justify-between gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-zinc-950/85 border border-white/10 flex items-center gap-3 text-xs font-mono-code">
+            <div class="flex items-center gap-1.5">
+              <span id="fillSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
+              <span class="text-zinc-400">Center:</span>
+              <span id="fillHexLabel" class="text-white font-medium">#24B5B8</span>
+            </div>
+            <span class="text-zinc-600">|</span>
+            <div class="flex items-center gap-1.5">
+              <span id="edgeSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
+              <span class="text-zinc-400">Lead Rim:</span>
+              <span id="edgeHexLabel" class="text-amber-300 font-medium">#222222</span>
+            </div>
+            <span class="text-zinc-600">|</span>
+            <div class="flex items-center gap-1.5">
+              <span id="surroundSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
+              <span class="text-zinc-400">Surround:</span>
+              <span id="surroundHexLabel" class="text-sky-300 font-medium">#808080</span>
+            </div>
+          </div>
+
+          <div class="px-3 py-1.5 rounded-xl bg-zinc-950/80 border border-white/10 text-[11px] text-zinc-300 hidden sm:block">
+            Tip: Fixate on the central anchor circle
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Sequence Strip -->
+      <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-3 flex flex-wrap items-center justify-between gap-3">
+        <div id="stripTitle" class="text-xs text-zinc-400 font-medium">8-Step 4-Hue Quadrature Loop:</div>
+        <div id="paletteStrip" class="flex items-center gap-2 flex-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Right/Bottom: Control Panel -->
+    <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-4">
+
+      <!-- 1. Geometry & Motion Placement Selector -->
+      <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4 flex flex-col gap-3">
+        <div class="flex flex-col gap-1.5">
+          <label for="geometryMode" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Stimulus Geometry</label>
+          <select id="geometryMode" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-sky-500">
+            <optgroup label="Phyllotaxis">
+              <option value="spiral" selected>Spiral</option>
+              <option value="multijugate">Multijugate spiral</option>
+              <option value="distichous">Distichous (two ranks)</option>
+              <option value="whorled">Whorled</option>
+              <option value="decussate">Decussate (opposite pairs)</option>
+            </optgroup>
+            <option value="checkerboard">Checkerboard Squares (Dual Mirrored)</option>
+          </select>
+        </div>
+
+        <label id="whorlControl" hidden class="text-xs text-zinc-300">Circles per whorl
+          <input id="whorlSize" type="number" min="2" max="128" step="1" value="5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+        </label>
+        <label id="whorlTurnControl" hidden class="text-xs text-zinc-300">Whorl rotation
+          <select id="whorlTurn" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+            <option value="spiral">Spiral</option>
+            <option value="alternating">Alternating half-step</option>
+          </select>
+        </label>
+        <label id="turnControl" hidden class="text-xs text-zinc-300">Spiral turn
+          <select id="turnPreset" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+            <option value="golden">Golden angle</option>
+            <option value="lucas">Lucas angle</option>
+            <option value="third">? turn</option>
+            <option value="two-fifths">? turn</option>
+            <option value="three-eighths">? turn</option>
+            <option value="custom">Custom angle per step</option>
+          </select>
+        </label>
+        <label id="angleControl" hidden class="text-xs text-zinc-300">Rotation per step (degrees)
+          <input id="turnDegrees" type="number" min="-360" max="360" step="any" value="27.5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+        </label>
+        <div class="h-px bg-zinc-800 my-0.5"></div>
+
+        <div class="flex items-center justify-between">
+          <label id="edgeSectionTitle" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">1. Spiral Apparent Motion</label>
+          <span id="activeEdgeLabel" class="text-xs font-mono-code text-sky-400 font-semibold">Clockwise (↻)</span>
+        </div>
+        <p id="edgeSectionSubtitle" class="text-[11px] text-zinc-500 -mt-1">Anchored by a central circle with area-matched cosine-bell arm tapering.</p>
+
+        <!-- Motion Controls -->
+        <div id="ringMotionControls" class="flex flex-col gap-2 my-1">
+          <!-- Rotary & Radial -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-motion="cw" class="motion-btn edge-btn-active py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-200 transition flex items-center justify-center gap-1.5">
+              <span class="text-sm">↻</span>
+              <span>Clockwise</span>
+            </button>
+            <button type="button" data-motion="ccw" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span class="text-sm">↺</span>
+              <span>Counter-CW</span>
+            </button>
+            <button type="button" data-motion="inward" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span class="text-sm">◎</span>
+              <span>Radially inward</span>
+            </button>
+            <button type="button" data-motion="outward" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span class="text-sm">☼</span>
+              <span>Radially outward</span>
+            </button>
+          </div>
+
+          <!-- 8-Way Global Directional Drift -->
+          <div class="grid grid-cols-3 gap-1.5 max-w-[240px] mx-auto w-full">
+            <button type="button" data-motion="top-left" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>↖</span>
+              <span class="text-[10px] text-zinc-400">Top-L</span>
+            </button>
+            <button type="button" data-motion="top" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>↑</span>
+              <span class="text-[10px] text-zinc-400">Up</span>
+            </button>
+            <button type="button" data-motion="top-right" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>↗</span>
+              <span class="text-[10px] text-zinc-400">Top-R</span>
+            </button>
+
+            <button type="button" data-motion="left" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>←</span>
+              <span class="text-[10px] text-zinc-400">Left</span>
+            </button>
+            <button type="button" data-motion="none" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>✕</span>
+              <span class="text-[10px] text-zinc-400">None</span>
+            </button>
+            <button type="button" data-motion="right" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>→</span>
+              <span class="text-[10px] text-zinc-400">Right</span>
+            </button>
+
+            <button type="button" data-motion="bottom-left" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>↙</span>
+              <span class="text-[10px] text-zinc-400">Bot-L</span>
+            </button>
+            <button type="button" data-motion="bottom" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>↓</span>
+              <span class="text-[10px] text-zinc-400">Down</span>
+            </button>
+            <button type="button" data-motion="bottom-right" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
+              <span>↘</span>
+              <span class="text-[10px] text-zinc-400">Bot-R</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-motion="grow" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span>⤢</span>
+              <span>Grow</span>
+            </button>
+            <button type="button" data-motion="shrink" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span>⤡</span>
+              <span>Shrink</span>
+            </button>
+            <button type="button" data-motion="alt-cols" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span>⇄</span>
+              <span>Alt Cols</span>
+            </button>
+            <button type="button" data-motion="alt-rows" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span>⇅</span>
+              <span>Alt Rows</span>
+            </button>
+          </div>
+
+          <!-- Wide & Tall Anisotropic Stretch -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-motion="stretch-v" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span>⇕</span>
+              <span>Tall (↔↓ ↕↑)</span>
+            </button>
+            <button type="button" data-motion="stretch-h" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
+              <span>⇔</span>
+              <span>Wide (↔↑ ↕↓)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 2. Unified Quadrature Palette & Modulation Controls -->
+      <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4 flex flex-col gap-3">
+        <label for="paletteMode" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">2. Color &amp; Luminance Palette</label>
+        <select id="paletteMode" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2.5 text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-sky-500">
+          <option value="balanced-4" selected>4-Hue Balanced (Teal • Periwinkle • Coral • Amber)</option>
+          <option value="achromatic">Achromatic Grayscale (Pure Luminance Quadrature)</option>
+          <option value="cool-4">4-Hue Cool Ocean (Aqua • Cerulean • Indigo • Seafoam)</option>
+          <option value="warm-4">4-Hue Warm Sunset (Coral • Amber • Rose • Apricot)</option>
+          <option value="spectrum-8">8-Hue Full Spectrum (Multi-Color Cycle)</option>
+          <option value="two-color">2-Color Classic (Cyan • Coral)</option>
+        </select>
+        <p id="paletteDescription" class="text-xs text-zinc-400 leading-relaxed">
+          4-Hue Balanced 4-stroke quadrature sequence: alternates balanced hues with dark/light leading rims so every beat pushes apparent motion in the same direction.
+        </p>
+
+        <div class="h-px bg-zinc-800"></div>
+
+        <!-- Surround Field Width Slider -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-300">Surround Field Width</span>
+            <span id="surroundWidthLabel" class="font-mono-code text-sky-400 font-semibold">Full Viewport (100%)</span>
+          </div>
+          <input id="surroundWidthSlider" type="range" min="0" max="100" step="5" value="100" class="w-full cursor-pointer">
+        </div>
+
+        <!-- Surround Modulation Depth Slider -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-300">Surround Modulation Depth</span>
+            <span id="surroundDepthLabel" class="font-mono-code text-sky-400 font-semibold">0% (Static #808080)</span>
+          </div>
+          <input id="surroundDepthSlider" type="range" min="0" max="100" step="5" value="0" class="w-full cursor-pointer">
+          <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+            <button type="button" data-surround-depth="0" class="surround-depth-preset py-1 px-2 rounded-lg bg-sky-600/30 border border-sky-500/50 text-[11px] font-mono-code text-sky-200 hover:bg-sky-600/40 transition">0% Static</button>
+            <button type="button" data-surround-depth="50" class="surround-depth-preset py-1 px-2 rounded-lg bg-zinc-800 border border-zinc-700 text-[11px] font-mono-code text-zinc-300 hover:bg-zinc-700 transition">50% Half</button>
+            <button type="button" data-surround-depth="100" class="surround-depth-preset py-1 px-2 rounded-lg bg-zinc-800 border border-zinc-700 text-[11px] font-mono-code text-zinc-300 hover:bg-zinc-700 transition">100% Full</button>
+          </div>
+        </div>
+
+        <!-- Center Modulation Depth Slider -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-300">Center Modulation Depth</span>
+            <span id="centerDepthLabel" class="font-mono-code text-sky-400 font-semibold">0% (Steady Center)</span>
+          </div>
+          <input id="centerDepthSlider" type="range" min="0" max="100" step="5" value="0" class="w-full cursor-pointer">
+          <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+            <button type="button" data-center-depth="0" class="center-depth-preset py-1 px-2 rounded-lg bg-sky-600/30 border border-sky-500/50 text-[11px] font-mono-code text-sky-200 hover:bg-sky-600/40 transition">0% Steady</button>
+            <button type="button" data-center-depth="25" class="center-depth-preset py-1 px-2 rounded-lg bg-zinc-800 border border-zinc-700 text-[11px] font-mono-code text-zinc-300 hover:bg-zinc-700 transition">25% (¼)</button>
+            <button type="button" data-center-depth="50" class="center-depth-preset py-1 px-2 rounded-lg bg-zinc-800 border border-zinc-700 text-[11px] font-mono-code text-zinc-300 hover:bg-zinc-700 transition">50% (½)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Timing & Geometry Controls -->
+      <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-semibold uppercase tracking-wider text-zinc-400">3. Geometry &amp; Playback</label>
+          <span id="cadenceBadge" class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-[11px] font-mono-code text-sky-400">4.0 Hz • 62.5 ms/beat</span>
+        </div>
+
+        <!-- Step Speed / Cadence Slider -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-300">Cycle Speed (4 Beats/Cycle)</span>
+            <span id="speedLabel" class="font-mono-code text-sky-400 font-semibold">4.0 Hz (62.5 ms/beat)</span>
+          </div>
+          <input id="speedSlider" type="range" min="1.0" max="8.0" step="0.5" value="4.0" class="w-full cursor-pointer">
+          <div class="flex items-center justify-between pt-0.5">
+            <span class="text-[11px] text-zinc-400">Waveform Stepping:</span>
+            <div class="inline-flex rounded-lg bg-zinc-800 border border-zinc-700 p-0.5 text-[11px] font-mono-code">
+              <button id="smoothWaveBtn" type="button" class="px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold transition">Smooth 60fps</button>
+              <button id="steppedWaveBtn" type="button" class="px-2.5 py-1 rounded-md text-zinc-400 hover:text-zinc-200 transition">4-Beat Step</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <span id="gridSizeTitle" class="text-zinc-300">Outer Spiral Circles (+1 Center)</span>
+            <span id="gridSizeLabel" class="font-mono-code text-sky-400 font-semibold">144 + 1 Center</span>
+          </div>
+          <input id="gridSizeSlider" type="range" min="34" max="300" step="1" value="144" class="w-full cursor-pointer">
+        </div>
+
+        <div id="centerDiameterControl" class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <label for="centerDiameterSlider" class="text-zinc-300">Center Circle Diameter</label>
+            <span id="centerDiameterLabel" class="font-mono-code text-sky-400 font-semibold">60 px</span>
+          </div>
+          <input id="centerDiameterSlider" type="range" min="2" max="240" step="1" value="60" aria-valuetext="60 px" class="w-full cursor-pointer">
+        </div>
+
+        <div id="minDiameterControl" class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <label for="minDiameterSlider" class="text-zinc-300">Minimum Outer Circle Diameter</label>
+            <span id="minDiameterLabel" class="font-mono-code text-sky-400 font-semibold">14 px</span>
+          </div>
+          <input id="minDiameterSlider" type="range" min="1" max="60" step="1" value="14" aria-valuetext="14 px" class="w-full cursor-pointer">
+          <p id="circleFitLabel" hidden class="text-[11px] text-zinc-400"></p>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-300">Rim / Edge Thickness</span>
+            <span id="thicknessLabel" class="font-mono-code text-sky-400 font-semibold">1 px</span>
+          </div>
+          <input id="thicknessSlider" type="range" min="1" max="8" step="1" value="1" class="w-full cursor-pointer">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-300">Modulation Contrast</span>
+            <span id="contrastLabel" class="font-mono-code text-sky-400 font-semibold">30% (Subtle)</span>
+          </div>
+          <input id="contrastSlider" type="range" min="15" max="100" step="5" value="30" class="w-full cursor-pointer">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="playPauseBtn" type="button" class="px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <span id="playPauseIcon">⏸</span>
+            <span id="playPauseText">Pause</span>
+          </button>
+          <button id="stepBtn" type="button" class="px-3 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <span>⏭</span>
+            <span>Step Beat</span>
+          </button>
+        </div>
+
+        <button id="pinToggleBtn" type="button" class="w-full px-3 py-2 rounded-xl bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700 text-xs text-zinc-300 transition flex items-center justify-between">
+          <span>Show Corner Reference Pins</span>
+          <span id="pinStatus" class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-400">OFF</span>
+        </button>
+      </div>
+
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const PALETTE_GROUPS = {
+        'balanced-4': [
+          { name: 'Teal',       hex: '#24B5B8' },
+          { name: 'Periwinkle', hex: '#5A78E6' },
+          { name: 'Coral',      hex: '#E06858' },
+          { name: 'Amber',      hex: '#D4A838' }
+        ],
+        'cool-4': [
+          { name: 'Aqua',       hex: '#22B8CF' },
+          { name: 'Cerulean',   hex: '#3B82F6' },
+          { name: 'Indigo',     hex: '#6366F1' },
+          { name: 'Seafoam',    hex: '#20B28A' }
+        ],
+        'warm-4': [
+          { name: 'Coral',      hex: '#E66353' },
+          { name: 'Amber',      hex: '#E09638' },
+          { name: 'Rose',       hex: '#D95B8A' },
+          { name: 'Apricot',    hex: '#E37B46' }
+        ],
+        'spectrum-8': [
+          { name: 'Cyan',    hex: '#19C2CC' },
+          { name: 'Blue',    hex: '#3B66FF' },
+          { name: 'Magenta', hex: '#D938B8' },
+          { name: 'Red',     hex: '#E63939' },
+          { name: 'Orange',  hex: '#F27D16' },
+          { name: 'Gold',    hex: '#D9C216' },
+          { name: 'Lime',    hex: '#5CD629' },
+          { name: 'Teal',    hex: '#14B88A' }
+        ],
+        'two-color': [
+          { name: 'Cyan',  hex: '#19C2CC' },
+          { name: 'Coral', hex: '#FF6B4A' }
+        ]
+      };
+
+      const PALETTE_DESCRIPTIONS = {
+        'balanced-4': '4-Hue Balanced 4-stroke quadrature sequence: alternates balanced hues with dark/light leading rims so every beat pushes apparent motion in the same direction.',
+        'achromatic': 'Pure achromatic grayscale quadrature: surround (+sin θ), leading/trailing rims (±cos θ), and optional antiphase center (−sin θ) across every motion preset.',
+        'cool-4': 'Cool Ocean 4-hue sequence (Aqua, Cerulean, Indigo, Seafoam) driven by the 4-stroke quadrature engine across all directional, radial, and expansion/contraction motions.',
+        'warm-4': 'Warm Sunset 4-hue sequence (Coral, Amber, Rose, Apricot) driven by the 4-stroke quadrature engine across all directional, radial, and expansion/contraction motions.',
+        'spectrum-8': '8-Hue Full Spectrum 4-stroke rotation—eliminating chromatic adaptation while supporting surround, rim, and center modulation.',
+        'two-color': 'Classic 2-Color (Cyan • Coral) 4-stroke cycle with full support for surround modulation, center beat, and every motion preset.'
+      };
+
+      const OPPOSITE_EDGES = {
+        'left': 'right',
+        'right': 'left',
+        'top': 'bottom',
+        'bottom': 'top',
+        'top-left': 'bottom-right',
+        'top-right': 'bottom-left',
+        'bottom-left': 'top-right',
+        'bottom-right': 'top-left'
+      };
+
+      const MIRROR_EDGES = {
+        'cw': 'ccw',
+        'ccw': 'cw',
+        'outward': 'inward',
+        'inward': 'outward',
+        'none': 'none',
+        'grow': 'shrink',
+        'shrink': 'grow',
+        'stretch-v': 'stretch-h',
+        'stretch-h': 'stretch-v',
+        'alt-cols': 'alt-cols',
+        'alt-rows': 'alt-rows',
+        'left': 'right',
+        'right': 'left',
+        'top': 'bottom',
+        'bottom': 'top',
+        'top-left': 'bottom-right',
+        'top-right': 'bottom-left',
+        'bottom-left': 'top-right',
+        'bottom-right': 'top-left'
+      };
+
+      const MOTION_LABELS = {
+        'grow': 'Grow individual shapes',
+        'shrink': 'Shrink individual shapes',
+        'alt-cols': 'Alternating columns',
+        'alt-rows': 'Alternating rows',
+        'cw': 'Clockwise (↻)',
+        'ccw': 'Counter-Clockwise (↺)',
+        'inward': 'Radially inward',
+        'outward': 'Radially outward',
+        'none': 'None (Control)',
+        'left': 'Left (←)',
+        'right': 'Right (→)',
+        'top': 'Up (↑)',
+        'bottom': 'Down (↓)',
+        'top-left': 'Top-Left (↖)',
+        'top-right': 'Top-Right (↗)',
+        'bottom-left': 'Bottom-Left (↙)',
+        'bottom-right': 'Bottom-Right (↘)',
+        'stretch-v': 'Tall (↔↓ ↕↑)',
+        'stretch-h': 'Wide (↔↑ ↕↓)'
+      };
+
+      const state = {
+        totalBeats: 0,
+        phaseTheta: 0,
+        smoothWave: true,
+        geometry: 'spiral',
+        motion: 'cw',
+        whorlSize: 5,
+        whorlTurn: 'spiral',
+        turnPreset: 'golden',
+        turnDegrees: 27.5,
+        ringCount: 144,
+        centerDiameter: 60,
+        minDiameter: 14,
+        paletteMode: 'balanced-4',
+        cycleHz: 4.0,
+        surroundWidthPct: 100,
+        surroundDepth: 0.0,
+        centerDepth: 0.0,
+        gridCount: 4,
+        edgeThickness: 1,
+        contrast: 0.30,
+        isPlaying: true,
+        showPins: false,
+        lastFrameTime: performance.now(),
+        stepAccumulatorMs: 0,
+        needsRender: true,
+        cachedStripKey: '',
+        cachedStripPills: [],
+        lastActiveBeatIdx: -1,
+        cachedSpiralKey: '',
+        cachedSpiralNodes: []
+      };
+
+      const canvasContainer = document.getElementById('canvasContainer');
+      const canvas = document.getElementById('illusionCanvas');
+      const ctx = canvas.getContext('2d');
+      const bgHexBadge = document.getElementById('bgHexBadge');
+      const paletteModeSelect = document.getElementById('paletteMode');
+      const paletteDescription = document.getElementById('paletteDescription');
+      const surroundWidthSlider = document.getElementById('surroundWidthSlider');
+      const surroundWidthLabel = document.getElementById('surroundWidthLabel');
+      const surroundDepthSlider = document.getElementById('surroundDepthSlider');
+      const surroundDepthLabel = document.getElementById('surroundDepthLabel');
+      const surroundDepthPresetBtns = document.querySelectorAll('.surround-depth-preset');
+      const centerDepthSlider = document.getElementById('centerDepthSlider');
+      const centerDepthLabel = document.getElementById('centerDepthLabel');
+      const centerDepthPresetBtns = document.querySelectorAll('.center-depth-preset');
+      const cadenceBadge = document.getElementById('cadenceBadge');
+      const speedSlider = document.getElementById('speedSlider');
+      const speedLabel = document.getElementById('speedLabel');
+      const smoothWaveBtn = document.getElementById('smoothWaveBtn');
+      const steppedWaveBtn = document.getElementById('steppedWaveBtn');
+      const geometryMode = document.getElementById('geometryMode');
+      const edgeSectionTitle = document.getElementById('edgeSectionTitle');
+      const edgeSectionSubtitle = document.getElementById('edgeSectionSubtitle');
+      const motionButtons = document.querySelectorAll('.motion-btn');
+      const whorlSize = document.getElementById('whorlSize');
+      const whorlTurn = document.getElementById('whorlTurn');
+      const turnPreset = document.getElementById('turnPreset');
+      const turnDegrees = document.getElementById('turnDegrees');
+      const activeEdgeLabel = document.getElementById('activeEdgeLabel');
+      const gridSizeTitle = document.getElementById('gridSizeTitle');
+      const gridSizeSlider = document.getElementById('gridSizeSlider');
+      const gridSizeLabel = document.getElementById('gridSizeLabel');
+      const centerDiameterControl = document.getElementById('centerDiameterControl');
+      const centerDiameterSlider = document.getElementById('centerDiameterSlider');
+      const centerDiameterLabel = document.getElementById('centerDiameterLabel');
+      const minDiameterControl = document.getElementById('minDiameterControl');
+      const minDiameterSlider = document.getElementById('minDiameterSlider');
+      const minDiameterLabel = document.getElementById('minDiameterLabel');
+      const circleFitLabel = document.getElementById('circleFitLabel');
+      const thicknessSlider = document.getElementById('thicknessSlider');
+      const thicknessLabel = document.getElementById('thicknessLabel');
+      const contrastSlider = document.getElementById('contrastSlider');
+      const contrastLabel = document.getElementById('contrastLabel');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playPauseIcon = document.getElementById('playPauseIcon');
+      const playPauseText = document.getElementById('playPauseText');
+      const stepBtn = document.getElementById('stepBtn');
+      const pinToggleBtn = document.getElementById('pinToggleBtn');
+      const pinStatus = document.getElementById('pinStatus');
+      const statusBadge = document.getElementById('statusBadge');
+      const gridTelemetry = document.getElementById('gridTelemetry');
+      const frameTelemetry = document.getElementById('frameTelemetry');
+      const fillSwatch = document.getElementById('fillSwatch');
+      const fillHexLabel = document.getElementById('fillHexLabel');
+      const edgeSwatch = document.getElementById('edgeSwatch');
+      const edgeHexLabel = document.getElementById('edgeHexLabel');
+      const surroundSwatch = document.getElementById('surroundSwatch');
+      const surroundHexLabel = document.getElementById('surroundHexLabel');
+      const stripTitle = document.getElementById('stripTitle');
+      const paletteStrip = document.getElementById('paletteStrip');
+
+      function grayValToHex(val) {
+        const clamped = Math.max(0, Math.min(255, Math.round(val)));
+        const h = clamped.toString(16).padStart(2, '0').toUpperCase();
+        return `#${h}${h}${h}`;
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        return {
+          r: parseInt(clean.substring(0, 2), 16),
+          g: parseInt(clean.substring(2, 4), 16),
+          b: parseInt(clean.substring(4, 6), 16)
+        };
+      }
+
+      function rgbToHex(r, g, b) {
+        return '#' + [r, g, b]
+          .map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'))
+          .join('')
+          .toUpperCase();
+      }
+
+      function mixHex(hexA, hexB, t) {
+        const a = hexToRgb(hexA);
+        const b = hexToRgb(hexB);
+        return rgbToHex(
+          a.r + (b.r - a.r) * t,
+          a.g + (b.g - a.g) * t,
+          a.b + (b.b - a.b) * t
+        );
+      }
+
+      function softenHex(hex, contrastFactor, isFillBeat) {
+        const { r, g, b } = hexToRgb(hex);
+        const effective = isFillBeat ? contrastFactor * 0.72 : Math.min(1, contrastFactor * 1.15);
+        return rgbToHex(
+          128 + (r - 128) * effective,
+          128 + (g - 128) * effective,
+          128 + (b - 128) * effective
+        );
+      }
+
+      function evalUnifiedQuadrature() {
+        const theta = state.phaseTheta;
+        const amp = 127 * state.contrast;
+        const surroundHex = grayValToHex(128 + amp * state.surroundDepth * Math.sin(theta));
+
+        if (state.paletteMode === 'achromatic') {
+          const leadLum = 128 + amp * Math.cos(theta);
+          const trailLum = 128 - amp * Math.cos(theta);
+          const centerLum = 128 - amp * state.centerDepth * Math.sin(theta);
+
+          return {
+            surroundHex,
+            fillHex: grayValToHex(centerLum),
+            leadHex: grayValToHex(leadLum),
+            trailHex: grayValToHex(trailLum)
+          };
+        }
+
+        const hues = PALETTE_GROUPS[state.paletteMode] || PALETTE_GROUPS['balanced-4'];
+        const pairCount = Math.max(1, Math.floor(hues.length / 2));
+        const totalBeatsInLoop = pairCount * 4;
+        const continuousBeat = ((theta / (Math.PI * 2)) * 4) % totalBeatsInLoop;
+        const beatIdx = Math.floor(continuousBeat + 1e-6) % totalBeatsInLoop;
+        const pairIdx = Math.floor(beatIdx / 4);
+        const subBeat = beatIdx % 4;
+        const frac = continuousBeat - Math.floor(continuousBeat);
+
+        const hueA = hues[(pairIdx * 2) % hues.length];
+        const hueB = hues[(pairIdx * 2 + 1) % hues.length];
+        const nextPairIdx = (pairIdx + 1) % pairCount;
+        const nextHueA = hues[(nextPairIdx * 2) % hues.length];
+
+        const beats = [
+          {
+            fill: softenHex(hueA.hex, state.contrast, false),
+            lead: softenHex('#222222', state.contrast, false),
+            trail: softenHex('#E6E6E6', state.contrast, false)
+          },
+          {
+            fill: softenHex('#333B42', state.contrast, true),
+            lead: softenHex(hueA.hex, state.contrast, false),
+            trail: softenHex(hueB.hex, state.contrast, false)
+          },
+          {
+            fill: softenHex(hueB.hex, state.contrast, false),
+            lead: softenHex('#E6E6E6', state.contrast, false),
+            trail: softenHex('#222222', state.contrast, false)
+          },
+          {
+            fill: softenHex('#D6D9DC', state.contrast, true),
+            lead: softenHex(hueB.hex, state.contrast, false),
+            trail: softenHex(nextHueA.hex, state.contrast, false)
+          }
+        ];
+
+        const currBeat = beats[subBeat];
+        const nextBeat = beats[(subBeat + 1) % 4];
+        const blend = state.smoothWave ? frac : 0;
+
+        let fillHex = blend > 0 ? mixHex(currBeat.fill, nextBeat.fill, blend) : currBeat.fill;
+        const leadHex = blend > 0 ? mixHex(currBeat.lead, nextBeat.lead, blend) : currBeat.lead;
+        const trailHex = blend > 0 ? mixHex(currBeat.trail, nextBeat.trail, blend) : currBeat.trail;
+
+        if (state.centerDepth > 0) {
+          const rgb = hexToRgb(fillHex);
+          const centerDelta = -amp * state.centerDepth * Math.sin(theta);
+          fillHex = rgbToHex(rgb.r + centerDelta, rgb.g + centerDelta, rgb.b + centerDelta);
+        }
+
+        return {
+          surroundHex,
+          fillHex,
+          leadHex,
+          trailHex
+        };
+      }
+
+      function getStripItems() {
+        if (state.paletteMode === 'achromatic') {
+          const amp = 127 * state.contrast;
+          return [0, 1, 2, 3].map((b) => {
+            const th = (b / 4) * Math.PI * 2;
+            return {
+              label: `B${b + 1} (${b * 90}°)`,
+              fillHex: grayValToHex(128 - amp * state.centerDepth * Math.sin(th)),
+              leadHex: grayValToHex(128 + amp * Math.cos(th)),
+              surroundHex: grayValToHex(128 + amp * state.surroundDepth * Math.sin(th))
+            };
+          });
+        }
+
+        const hues = PALETTE_GROUPS[state.paletteMode] || PALETTE_GROUPS['balanced-4'];
+        const items = [];
+        for (let i = 0; i < hues.length; i += 2) {
+          const hueA = hues[i];
+          const hueB = hues[(i + 1) % hues.length];
+          items.push(
+            {
+              label: `S${items.length + 1}: ${hueA.name}`,
+              fillHex: softenHex(hueA.hex, state.contrast, false),
+              leadHex: softenHex('#222222', state.contrast, false),
+              surroundHex: '#808080'
+            },
+            {
+              label: `S${items.length + 1}: Slate`,
+              fillHex: softenHex('#333B42', state.contrast, true),
+              leadHex: softenHex(hueA.hex, state.contrast, false),
+              surroundHex: '#808080'
+            },
+            {
+              label: `S${items.length + 1}: ${hueB.name}`,
+              fillHex: softenHex(hueB.hex, state.contrast, false),
+              leadHex: softenHex('#E6E6E6', state.contrast, false),
+              surroundHex: '#808080'
+            },
+            {
+              label: `S${items.length + 1}: Mist`,
+              fillHex: softenHex('#D6D9DC', state.contrast, true),
+              leadHex: softenHex(hueB.hex, state.contrast, false),
+              surroundHex: '#808080'
+            }
+          );
+        }
+        return items;
+      }
+
+      function buildPaletteStrip(forceRebuild) {
+        const items = getStripItems();
+        const activeIdx = Math.floor(((state.phaseTheta / (Math.PI * 2)) * 4) + 1e-6) % items.length;
+        const stripKey = `${state.paletteMode}|${state.contrast}|${Math.round(state.centerDepth * 100)}|${Math.round(state.surroundDepth * 100)}`;
+
+        if (forceRebuild || stripKey !== state.cachedStripKey || state.cachedStripPills.length !== items.length) {
+          paletteStrip.innerHTML = '';
+          state.cachedStripPills = [];
+          state.cachedStripKey = stripKey;
+          state.lastActiveBeatIdx = -1;
+
+          items.forEach((item) => {
+            const pill = document.createElement('div');
+            pill.className = 'px-2 py-1 rounded-md text-[11px] font-mono-code flex items-center gap-1.5 border transition bg-zinc-900/60 border-zinc-800 text-zinc-400';
+
+            const dot = document.createElement('span');
+            dot.className = 'w-2.5 h-2.5 rounded-full inline-block border border-white/25';
+            dot.style.backgroundColor = item.fillHex;
+            pill.appendChild(dot);
+
+            const rimDot = document.createElement('span');
+            rimDot.className = 'w-2 h-2 rounded-xs inline-block border border-white/20';
+            rimDot.style.backgroundColor = item.leadHex;
+            pill.appendChild(rimDot);
+
+            const label = document.createElement('span');
+            label.textContent = item.label;
+            pill.appendChild(label);
+
+            paletteStrip.appendChild(pill);
+            state.cachedStripPills.push(pill);
+          });
+        }
+
+        if (state.lastActiveBeatIdx !== activeIdx) {
+          if (state.lastActiveBeatIdx >= 0 && state.cachedStripPills[state.lastActiveBeatIdx]) {
+            state.cachedStripPills[state.lastActiveBeatIdx].className =
+              'px-2 py-1 rounded-md text-[11px] font-mono-code flex items-center gap-1.5 border bg-zinc-900/60 border-zinc-800 text-zinc-400';
+          }
+          if (state.cachedStripPills[activeIdx]) {
+            state.cachedStripPills[activeIdx].className =
+              'px-2 py-1 rounded-md text-[11px] font-mono-code flex items-center gap-1.5 border bg-zinc-800 border-sky-400 text-white shadow-sm';
+          }
+          state.lastActiveBeatIdx = activeIdx;
+        }
+      }
+
+      function updateUI(forceStripRebuild) {
+        const q = evalUnifiedQuadrature();
+        activeEdgeLabel.textContent = MOTION_LABELS[state.motion];
+        const isRing = state.geometry !== 'checkerboard';
+        const beatMs = (1000 / (state.cycleHz * 4)).toFixed(1);
+        const stripItems = getStripItems();
+        const beatIdx = Math.floor(((state.phaseTheta / (Math.PI * 2)) * 4) + 1e-6) % stripItems.length;
+
+        paletteDescription.textContent = PALETTE_DESCRIPTIONS[state.paletteMode] || '';
+
+        if (state.surroundWidthPct === 0) {
+          surroundWidthLabel.textContent = '0% (No Surround)';
+        } else if (state.surroundWidthPct === 100) {
+          surroundWidthLabel.textContent = 'Full Viewport (100%)';
+        } else {
+          surroundWidthLabel.textContent = `${state.surroundWidthPct}% Local Frame`;
+        }
+
+        const sDepthPct = Math.round(state.surroundDepth * 100);
+        surroundDepthLabel.textContent = sDepthPct === 0 ? '0% (Static #808080)' : `${sDepthPct}% (±${Math.round(127 * state.contrast * state.surroundDepth)} lum)`;
+        surroundDepthPresetBtns.forEach((btn) => {
+          const val = Number(btn.dataset.surroundDepth);
+          const active = val === sDepthPct;
+          btn.className = active
+            ? 'surround-depth-preset py-1 px-2 rounded-lg bg-sky-600/30 border border-sky-500/50 text-[11px] font-mono-code text-sky-200 hover:bg-sky-600/40 transition'
+            : 'surround-depth-preset py-1 px-2 rounded-lg bg-zinc-800 border border-zinc-700 text-[11px] font-mono-code text-zinc-300 hover:bg-zinc-700 transition';
+        });
+
+        const cDepthPct = Math.round(state.centerDepth * 100);
+        centerDepthLabel.textContent = cDepthPct === 0 ? '0% (Steady Center)' : `${cDepthPct}% Antiphase Beat`;
+        centerDepthPresetBtns.forEach((btn) => {
+          const val = Number(btn.dataset.centerDepth);
+          const active = val === cDepthPct;
+          btn.className = active
+            ? 'center-depth-preset py-1 px-2 rounded-lg bg-sky-600/30 border border-sky-500/50 text-[11px] font-mono-code text-sky-200 hover:bg-sky-600/40 transition'
+            : 'center-depth-preset py-1 px-2 rounded-lg bg-zinc-800 border border-zinc-700 text-[11px] font-mono-code text-zinc-300 hover:bg-zinc-700 transition';
+        });
+
+        cadenceBadge.textContent = `${state.cycleHz.toFixed(1)} Hz • ${beatMs} ms/beat`;
+        speedLabel.textContent = `${state.cycleHz.toFixed(1)} Hz (${beatMs} ms/beat)`;
+        smoothWaveBtn.className = state.smoothWave
+          ? 'px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold transition'
+          : 'px-2.5 py-1 rounded-md text-zinc-400 hover:text-zinc-200 transition';
+        steppedWaveBtn.className = !state.smoothWave
+          ? 'px-2.5 py-1 rounded-md bg-sky-600 text-white font-semibold transition'
+          : 'px-2.5 py-1 rounded-md text-zinc-400 hover:text-zinc-200 transition';
+
+        centerDiameterControl.classList.toggle('hidden', !isRing);
+        centerDiameterControl.classList.toggle('flex', isRing);
+        minDiameterControl.classList.toggle('hidden', !isRing);
+        minDiameterControl.classList.toggle('flex', isRing);
+
+        if (isRing) {
+          edgeSectionTitle.textContent = '1. Apparent Motion';
+          edgeSectionSubtitle.textContent = 'Motion follows the selected circle layout around the central anchor.';
+
+          const count = outerCount();
+          gridSizeTitle.textContent = groupSize() > 1 ? 'Outer circles (whole whorls)' : 'Outer circles';
+          gridSizeLabel.textContent = `${count} + 1 Center`;
+          centerDiameterLabel.textContent = `${state.centerDiameter} px`;
+          minDiameterLabel.textContent = `${state.minDiameter} px`;
+          gridTelemetry.textContent = `${geometryMode.selectedOptions[0].textContent.split(" (")[0]} (${count + 1} Circles)`;
+        } else {
+          edgeSectionTitle.textContent = '1. Apparent Motion';
+          edgeSectionSubtitle.textContent = 'Right grid automatically mirrors the opposite edge orientation.';
+
+          gridSizeTitle.textContent = 'Checkerboard Grid';
+          gridSizeLabel.textContent = `${state.gridCount} × ${state.gridCount}`;
+          gridTelemetry.textContent = `Dual ${state.gridCount}×${state.gridCount} Mirrored`;
+        }
+
+        thicknessLabel.textContent = `${state.edgeThickness} px`;
+        const pct = Math.round(state.contrast * 100);
+        const mood = pct <= 35 ? 'Subtle' : (pct <= 60 ? 'Gentle' : (pct <= 85 ? 'Strong' : 'Max'));
+        contrastLabel.textContent = `${pct}% (${mood})`;
+        frameTelemetry.textContent = `Beat ${beatIdx + 1}/${stripItems.length} • ${state.cycleHz.toFixed(1)} Hz`;
+
+        bgHexBadge.textContent = q.surroundHex;
+        canvasContainer.style.backgroundColor = state.surroundWidthPct === 100 ? q.surroundHex : '#808080';
+        fillSwatch.style.backgroundColor = q.fillHex;
+        fillHexLabel.textContent = q.fillHex;
+        edgeSwatch.style.backgroundColor = (state.motion === 'none') ? q.fillHex : q.leadHex;
+        edgeHexLabel.textContent = (state.motion === 'none') ? 'NONE' : q.leadHex;
+        surroundSwatch.style.backgroundColor = q.surroundHex;
+        surroundHexLabel.textContent = q.surroundHex;
+
+        stripTitle.textContent = state.paletteMode === 'achromatic'
+          ? '4-Beat Grayscale Quadrature Loop:'
+          : `${stripItems.length}-Step Chromatic + Luminance Quadrature Loop:`;
+
+        if (state.isPlaying) {
+          playPauseIcon.textContent = '⏸';
+          playPauseText.textContent = 'Pause';
+          statusBadge.className = 'px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center gap-1.5';
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>RUNNING';
+        } else {
+          playPauseIcon.textContent = '▶';
+          playPauseText.textContent = 'Resume';
+          statusBadge.className = 'px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center gap-1.5';
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>PAUSED';
+        }
+
+        pinStatus.textContent = state.showPins ? 'ON' : 'OFF';
+        pinStatus.className = state.showPins
+          ? 'font-mono-code text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300'
+          : 'font-mono-code text-[11px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-400';
+
+        buildPaletteStrip(Boolean(forceStripRebuild));
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const width = rect.width || 640;
+        const height = rect.height || 480;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        state.needsRender = true;
+      }
+
+      function drawEdgeStrips(side, x, y, w, h, t, color) {
+        if (!side || side === 'none' || !color) return;
+        ctx.fillStyle = color;
+
+        if (side === 'grow' || side === 'shrink') {
+          ctx.fillRect(x, y, w, t);
+          ctx.fillRect(x, y + h - t, w, t);
+          ctx.fillRect(x, y, t, h);
+          ctx.fillRect(x + w - t, y, t, h);
+          return;
+        }
+
+        if (side.includes('top')) ctx.fillRect(x, y, w, t);
+        if (side.includes('bottom')) ctx.fillRect(x, y + h - t, w, t);
+        if (side.includes('left')) ctx.fillRect(x, y, t, h);
+        if (side.includes('right')) ctx.fillRect(x + w - t, y, t, h);
+      }
+
+      function bellTaper(u, centerRadius, minRadius) {
+        const c = Math.cos(u * Math.PI * 0.5);
+        return minRadius + (centerRadius - minRadius) * c * c;
+      }
+
+      function groupSize() {
+        if (state.geometry === 'decussate') return 2;
+        if (state.geometry === 'whorled' || state.geometry === 'multijugate') return state.whorlSize;
+        return 1;
+      }
+
+      function outerCount() {
+        const k = groupSize();
+        return Math.max(k, Math.floor(state.ringCount / k) * k);
+      }
+
+      function rotationPerStep(k) {
+        if (state.geometry === 'whorled') {
+          const pitch = 2 * Math.PI / k;
+          return pitch * (state.whorlTurn === 'alternating' ? 1 / 2 : 1 / 12);
+        }
+        if (state.geometry === 'decussate' || state.geometry === 'distichous') return Math.PI / k;
+        if (state.turnPreset === 'custom') return state.turnDegrees * Math.PI / 180;
+        const phi = (1 + Math.sqrt(5)) / 2;
+        const fractions = {golden: 1 / phi ** 2, lucas: 1 / (2 + phi), third: 1 / 3, 'two-fifths': 2 / 5, 'three-eighths': 3 / 8};
+        return 2 * Math.PI * fractions[state.turnPreset] / k;
+      }
+
+      function packedCircles(maxRadius) {
+        const k = groupSize();
+        const steps = outerCount() / k;
+        const rotation = rotationPerStep(k);
+        const centerRadius = state.centerDiameter / 2;
+        const minRadius = state.minDiameter / 2;
+        const rows = [];
+        const circles = [{distance: 0, angle: 0, radius: centerRadius}];
+        let previous = 0;
+        let edge = centerRadius;
+        for (let n = 1; n <= steps; n++) {
+          const angle = n * rotation;
+          const radius = bellTaper(n / steps, centerRadius, minRadius);
+          let distance = Math.max(previous, centerRadius + radius);
+          if (k > 1) distance = Math.max(distance, radius / Math.sin(Math.PI / k));
+          const exclusions = [];
+          for (const row of rows) {
+            // Only the nearest angular copy of each whorl can limit this ray.
+            const phase = (angle - row.angle) * k;
+            const delta = Math.atan2(Math.sin(phase), Math.cos(phase)) / k;
+            const disc = (radius + row.radius) ** 2 - (row.distance * Math.sin(delta)) ** 2;
+            if (disc <= 0) continue;
+            const along = row.distance * Math.cos(delta);
+            const half = Math.sqrt(disc);
+            exclusions.push([along - half, along + half]);
+          }
+          exclusions.sort((a, b) => a[0] - b[0]);
+          for (const [lo, hi] of exclusions) {
+            if (distance >= lo && distance < hi) distance = hi;
+          }
+          rows.push({angle, radius, distance});
+          previous = distance;
+          edge = Math.max(edge, distance + radius);
+          for (let j = 0; j < k; j++) circles.push({distance, radius, angle: angle + j * 2 * Math.PI / k});
+        }
+        const scale = Math.min(1, maxRadius * 0.98 / edge);
+        for (const circle of circles) {
+          circle.distance *= scale;
+          circle.radius *= scale;
+        }
+        return {circles, scale};
+      }
+
+      function getSpiralNodes(centerX, centerY, maxRadius) {
+        const key = `${centerX.toFixed(1)}|${centerY.toFixed(1)}|${maxRadius.toFixed(1)}|${state.geometry}|${state.whorlSize}|${state.whorlTurn}|${state.turnPreset}|${state.turnDegrees}|${state.ringCount}|${state.centerDiameter}|${state.minDiameter}|${state.motion}|${state.edgeThickness}`;
+        if (key === state.cachedSpiralKey && state.cachedSpiralNodes.length === outerCount() + 1) {
+          return state.cachedSpiralNodes;
+        }
+
+        const count = outerCount();
+        const motion = state.motion;
+        const halfSpan = Math.PI * 0.46;
+        const quarterSpan = Math.PI * 0.24;
+
+        const DIRECTION_ANGLES = {
+          'right': 0,
+          'bottom-right': Math.PI * 0.25,
+          'bottom': Math.PI * 0.5,
+          'bottom-left': Math.PI * 0.75,
+          'left': Math.PI,
+          'top-left': -Math.PI * 0.75,
+          'top': -Math.PI * 0.5,
+          'top-right': -Math.PI * 0.25
+        };
+
+        const {circles, scale} = packedCircles(maxRadius);
+        circleFitLabel.hidden = scale === 1;
+        if (scale < 1) {
+          const center = (state.centerDiameter * scale).toFixed(1);
+          const minimum = (state.minDiameter * scale).toFixed(1);
+          circleFitLabel.textContent = `Fit to canvas at ${center} px center and ${minimum} px minimum.`;
+        }
+        const nodes = new Array(count + 1);
+        for (let i = 0; i <= count; i++) {
+          const {distance, angle: theta, radius: r} = circles[i];
+          const cx = centerX + Math.cos(theta) * distance;
+          const cy = centerY + Math.sin(theta) * distance;
+          const rimThickness = Math.min(state.edgeThickness * 1.2, r * 0.42);
+          const arcRadius = r - rimThickness * 0.5;
+
+          let leadAngle = 0;
+          if (motion === 'alt-cols' || motion === 'alt-rows') {
+            const bandWidth = 2 * circles[1].radius;
+            const band = Math.round((motion === 'alt-cols' ? cx - centerX : cy - centerY) / bandWidth);
+            leadAngle = (band % 2 === 0 ? Math.PI : 0) + (motion === 'alt-rows' ? Math.PI / 2 : 0);
+          } else if (i === 0) {
+            // Central anchor circle: rotary motions map cleanly to cardinal/radial symmetry
+            if (motion === 'cw') leadAngle = 0;
+            else if (motion === 'ccw') leadAngle = Math.PI;
+            else if (motion in DIRECTION_ANGLES) leadAngle = DIRECTION_ANGLES[motion];
+          } else if (motion === 'cw') {
+            leadAngle = theta + Math.PI / 2;
+          } else if (motion === 'ccw') {
+            leadAngle = theta - Math.PI / 2;
+          } else if (motion === 'inward') {
+            leadAngle = theta + Math.PI;
+          } else if (motion === 'outward') {
+            leadAngle = theta;
+          } else if (motion === 'stretch-v') {
+            // Global vertical stretch / horizontal compression vector field: (-cos θ, +sin θ)
+            leadAngle = Math.atan2(Math.sin(theta), -Math.cos(theta));
+          } else if (motion === 'stretch-h') {
+            // Global horizontal stretch / vertical compression vector field: (+cos θ, -sin θ)
+            leadAngle = Math.atan2(-Math.sin(theta), Math.cos(theta));
+          } else if (motion in DIRECTION_ANGLES) {
+            leadAngle = DIRECTION_ANGLES[motion];
+          }
+
+          const trailAngle = leadAngle + Math.PI;
+          nodes[i] = {
+            isCenter: i === 0,
+            cx,
+            cy,
+            r,
+            rimThickness,
+            arcRadius,
+            leadStart: leadAngle - halfSpan,
+            leadEnd: leadAngle + halfSpan,
+            trailStart: trailAngle - halfSpan,
+            trailEnd: trailAngle + halfSpan,
+            quarterSpan
+          };
+        }
+
+        state.cachedSpiralKey = key;
+        state.cachedSpiralNodes = nodes;
+        return nodes;
+      }
+
+      function drawConcentricCircleField(centerX, centerY, maxRadius) {
+        const q = evalUnifiedQuadrature();
+        const motion = state.motion;
+
+        if (state.surroundWidthPct > 0 && state.surroundWidthPct < 100) {
+          const haloRadius = maxRadius * (0.65 + 0.45 * (state.surroundWidthPct / 100));
+          ctx.fillStyle = q.surroundHex;
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, haloRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const nodes = getSpiralNodes(centerX, centerY, maxRadius);
+        const len = nodes.length;
+
+        // 1. Batched pass for all circle fills (including central anchor i=0)
+        ctx.fillStyle = q.fillHex;
+        ctx.beginPath();
+        for (let i = 0; i < len; i++) {
+          const n = nodes[i];
+          ctx.moveTo(n.cx + n.r, n.cy);
+          ctx.arc(n.cx, n.cy, n.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+
+        if (motion !== 'none') {
+          ctx.lineCap = 'butt';
+          if (motion === 'grow' || motion === 'shrink') {
+            ctx.strokeStyle = motion === 'grow' ? q.trailHex : q.leadHex;
+            for (const node of nodes) {
+              ctx.lineWidth = node.rimThickness;
+              ctx.beginPath();
+              ctx.arc(node.cx, node.cy, node.arcRadius, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          } else if (motion === 'stretch-v' || motion === 'stretch-h') {
+            // Central anchor circle gets local vertical/horizontal stretch arcs
+            const cNode = nodes[0];
+            if (cNode) {
+              const hColor = motion === 'stretch-v' ? q.leadHex : q.trailHex;
+              const vColor = motion === 'stretch-v' ? q.trailHex : q.leadHex;
+
+              ctx.strokeStyle = hColor;
+              ctx.lineWidth = cNode.rimThickness;
+              ctx.beginPath();
+              ctx.moveTo(cNode.cx + Math.cos(-cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(-cNode.quarterSpan) * cNode.arcRadius);
+              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, -cNode.quarterSpan, cNode.quarterSpan);
+              ctx.moveTo(cNode.cx + Math.cos(Math.PI - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(Math.PI - cNode.quarterSpan) * cNode.arcRadius);
+              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, Math.PI - cNode.quarterSpan, Math.PI + cNode.quarterSpan);
+              ctx.stroke();
+
+              ctx.strokeStyle = vColor;
+              ctx.beginPath();
+              ctx.moveTo(cNode.cx + Math.cos(-Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(-Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius);
+              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, -Math.PI / 2 - cNode.quarterSpan, -Math.PI / 2 + cNode.quarterSpan);
+              ctx.moveTo(cNode.cx + Math.cos(Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius);
+              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, Math.PI / 2 - cNode.quarterSpan, Math.PI / 2 + cNode.quarterSpan);
+              ctx.stroke();
+            }
+
+            // Outer spiral circles follow the global hyperbolic stretch velocity field
+            ctx.strokeStyle = q.trailHex;
+            ctx.lineWidth = nodes[1] ? nodes[1].rimThickness : 1;
+            ctx.beginPath();
+            for (let i = 1; i < len; i++) {
+              const n = nodes[i];
+              ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
+              ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
+            }
+            ctx.stroke();
+
+            ctx.strokeStyle = q.leadHex;
+            ctx.beginPath();
+            for (let i = 1; i < len; i++) {
+              const n = nodes[i];
+              ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
+              ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
+            }
+            ctx.stroke();
+          } else if (motion === 'inward' || motion === 'outward') {
+            // For radial inward/outward, the central circle gets a full concentric ring rim
+            const cNode = nodes[0];
+            if (cNode) {
+              ctx.strokeStyle = motion === 'outward' ? q.leadHex : q.trailHex;
+              ctx.lineWidth = cNode.rimThickness;
+              ctx.beginPath();
+              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            ctx.strokeStyle = q.trailHex;
+            ctx.lineWidth = nodes[1] ? nodes[1].rimThickness : 1;
+            ctx.beginPath();
+            for (let i = 1; i < len; i++) {
+              const n = nodes[i];
+              ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
+              ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
+            }
+            ctx.stroke();
+
+            ctx.strokeStyle = q.leadHex;
+            ctx.beginPath();
+            for (let i = 1; i < len; i++) {
+              const n = nodes[i];
+              ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
+              ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
+            }
+            ctx.stroke();
+          } else {
+            // 2. Batched pass for trailing arcs (skip center on rotary cw/ccw so center stays symmetric)
+            const startIdx = (motion === 'cw' || motion === 'ccw') ? 1 : 0;
+            ctx.strokeStyle = q.trailHex;
+            ctx.lineWidth = nodes[0] ? nodes[0].rimThickness : 1;
+            ctx.beginPath();
+            for (let i = startIdx; i < len; i++) {
+              const n = nodes[i];
+              ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
+              ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
+            }
+            ctx.stroke();
+
+            // 3. Batched pass for leading arcs
+            ctx.strokeStyle = q.leadHex;
+            ctx.beginPath();
+            for (let i = startIdx; i < len; i++) {
+              const n = nodes[i];
+              ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
+              ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
+            }
+            ctx.stroke();
+          }
+        }
+        return nodes[0].r;
+      }
+
+      function drawReferencePins(points) {
+        if (!state.showPins) return;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 1.5;
+        const arm = 8;
+        ctx.beginPath();
+        for (const [x, y] of points) {
+          ctx.moveTo(x - arm, y);
+          ctx.lineTo(x + arm, y);
+          ctx.moveTo(x, y - arm);
+          ctx.lineTo(x, y + arm);
+        }
+        ctx.stroke();
+      }
+
+      function drawCheckerboard(originX, originY, boardSize, mirrorBothAxes) {
+        const n = state.gridCount;
+        const cellSize = boardSize / n;
+        const q = evalUnifiedQuadrature();
+        const t = Math.max(1, Math.min(state.edgeThickness, Math.floor(cellSize * 0.25)));
+
+        const baseSide = mirrorBothAxes
+          ? (MIRROR_EDGES[state.motion] || state.motion)
+          : state.motion;
+
+        const fieldBgHex = state.surroundWidthPct === 0 ? '#808080' : q.surroundHex;
+
+        if (state.surroundWidthPct > 0 && state.surroundWidthPct < 100) {
+          const pad = Math.round(cellSize * 0.55 * (state.surroundWidthPct / 100));
+          ctx.fillStyle = q.surroundHex;
+          ctx.fillRect(originX - pad, originY - pad, boardSize + pad * 2, boardSize + pad * 2);
+        }
+
+        for (let row = 0; row < n; row++) {
+          for (let col = 0; col < n; col++) {
+            const x = Math.round(originX + col * cellSize);
+            const y = Math.round(originY + row * cellSize);
+            const w = Math.round(originX + (col + 1) * cellSize) - x;
+            const h = Math.round(originY + (row + 1) * cellSize) - y;
+
+            const sourceRow = mirrorBothAxes ? (n - 1 - row) : row;
+            const sourceCol = mirrorBothAxes ? (n - 1 - col) : col;
+            const isActive = (sourceRow + sourceCol) % 2 === 0;
+
+            if (!isActive) {
+              ctx.fillStyle = fieldBgHex;
+              ctx.fillRect(x, y, w, h);
+              continue;
+            }
+
+            ctx.fillStyle = q.fillHex;
+            ctx.fillRect(x, y, w, h);
+
+            if (baseSide === 'none') continue;
+
+            let tileSide = baseSide;
+            if (['cw', 'ccw', 'inward', 'outward'].includes(baseSide)) {
+              const theta = Math.atan2(row + 0.5 - n / 2, col + 0.5 - n / 2);
+              const offset = {cw: Math.PI / 2, ccw: -Math.PI / 2, inward: Math.PI, outward: 0}[baseSide];
+              const sector = (Math.round((theta + offset) / (Math.PI / 4)) + 8) % 8;
+              tileSide = ['right', 'bottom-right', 'bottom', 'bottom-left', 'left', 'top-left', 'top', 'top-right'][sector];
+            } else if (baseSide === 'alt-cols') {
+              tileSide = (sourceCol % 2 === 0) ? 'left' : 'right';
+              if (mirrorBothAxes) tileSide = OPPOSITE_EDGES[tileSide];
+            } else if (baseSide === 'alt-rows') {
+              tileSide = (sourceRow % 2 === 0) ? 'top' : 'bottom';
+              if (mirrorBothAxes) tileSide = OPPOSITE_EDGES[tileSide];
+            }
+
+            if (tileSide === 'shrink') {
+              drawEdgeStrips('shrink', x, y, w, h, t, q.leadHex);
+            } else if (tileSide === 'grow') {
+              drawEdgeStrips('grow', x, y, w, h, t, q.trailHex);
+            } else if (tileSide === 'stretch-v') {
+              drawEdgeStrips('left', x, y, w, h, t, q.leadHex);
+              drawEdgeStrips('right', x, y, w, h, t, q.leadHex);
+              drawEdgeStrips('top', x, y, w, h, t, q.trailHex);
+              drawEdgeStrips('bottom', x, y, w, h, t, q.trailHex);
+            } else if (tileSide === 'stretch-h') {
+              drawEdgeStrips('left', x, y, w, h, t, q.trailHex);
+              drawEdgeStrips('right', x, y, w, h, t, q.trailHex);
+              drawEdgeStrips('top', x, y, w, h, t, q.leadHex);
+              drawEdgeStrips('bottom', x, y, w, h, t, q.leadHex);
+            } else {
+              const oppositeSide = OPPOSITE_EDGES[tileSide] || null;
+              if (oppositeSide) {
+                drawEdgeStrips(oppositeSide, x, y, w, h, t, q.leadHex);
+              }
+              drawEdgeStrips(tileSide, x, y, w, h, t, q.trailHex);
+            }
+          }
+        }
+      }
+
+      function renderCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const width = rect.width || 640;
+        const height = rect.height || 480;
+        const q = evalUnifiedQuadrature();
+
+        ctx.fillStyle = state.surroundWidthPct === 100 ? q.surroundHex : '#808080';
+        ctx.fillRect(0, 0, width, height);
+
+        const centerX = width / 2;
+        const centerY = height / 2;
+
+        if (state.geometry !== 'checkerboard') {
+          const maxRadius = Math.max(90, Math.min(width, height) * 0.46);
+          const centerRadius = drawConcentricCircleField(centerX, centerY, maxRadius);
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, Math.min(2.2, centerRadius / 2), 0, Math.PI * 2);
+          ctx.fill();
+          drawReferencePins([
+            [centerX, centerY],
+            [centerX - maxRadius, centerY - maxRadius],
+            [centerX + maxRadius, centerY - maxRadius],
+            [centerX - maxRadius, centerY + maxRadius],
+            [centerX + maxRadius, centerY + maxRadius]
+          ]);
+        } else {
+          const padX = Math.max(24, width * 0.06);
+          const padY = Math.max(54, height * 0.16);
+          const gap = Math.max(24, Math.min(48, width * 0.05));
+
+          const maxBoardW = (width - padX * 2 - gap) / 2;
+          const maxBoardH = height - padY * 2;
+          const rawSize = Math.max(64, Math.min(maxBoardW, maxBoardH));
+          const boardSize = Math.floor(rawSize / state.gridCount) * state.gridCount;
+
+          const totalSpan = boardSize * 2 + gap;
+          const startX = Math.floor((width - totalSpan) / 2);
+          const startY = Math.floor((height - boardSize) / 2);
+
+          const rightX = startX + boardSize + gap;
+          const bottomY = startY + boardSize;
+          drawCheckerboard(startX, startY, boardSize, false);
+          drawCheckerboard(rightX, startY, boardSize, true);
+          drawReferencePins([
+            [startX, startY], [startX + boardSize, startY],
+            [startX, bottomY], [startX + boardSize, bottomY],
+            [rightX, startY], [rightX + boardSize, startY],
+            [rightX, bottomY], [rightX + boardSize, bottomY]
+          ]);
+        }
+      }
+
+      function animationLoop(now) {
+        const dtMs = Math.min(100, Math.max(0, now - state.lastFrameTime));
+        state.lastFrameTime = now;
+
+        if (state.isPlaying) {
+          if (state.smoothWave) {
+            const omega = Math.PI * 2 * state.cycleHz;
+            state.phaseTheta += omega * (dtMs / 1000);
+            state.totalBeats = Math.floor(state.phaseTheta / (Math.PI / 2));
+            updateUI(false);
+            state.needsRender = true;
+          } else {
+            const beatDurationMs = 1000 / (state.cycleHz * 4);
+            state.stepAccumulatorMs += dtMs;
+            if (state.stepAccumulatorMs >= beatDurationMs) {
+              const steps = Math.floor(state.stepAccumulatorMs / beatDurationMs);
+              state.stepAccumulatorMs %= beatDurationMs;
+              state.totalBeats += steps;
+              state.phaseTheta = state.totalBeats * (Math.PI / 2);
+              updateUI(false);
+              state.needsRender = true;
+            }
+          }
+        }
+
+        if (state.needsRender) {
+          renderCanvas();
+          state.needsRender = false;
+        }
+        requestAnimationFrame(animationLoop);
+      }
+
+      function updateGeometryControls() {
+        const grouped = state.geometry === 'whorled' || state.geometry === 'multijugate';
+        const hasTurn = state.geometry === 'spiral' || state.geometry === 'multijugate';
+        document.getElementById('whorlControl').hidden = !grouped;
+        document.getElementById('whorlTurnControl').hidden = state.geometry !== 'whorled';
+        document.getElementById('turnControl').hidden = !hasTurn;
+        document.getElementById('angleControl').hidden = !hasTurn || state.turnPreset !== 'custom';
+        const board = state.geometry === 'checkerboard';
+        const k = groupSize();
+        const minOuterCount = state.geometry === 'distichous' ? 3 : 34;
+        gridSizeSlider.min = board ? 2 : k > 1 ? k : minOuterCount;
+        gridSizeSlider.max = board ? 10 : Math.floor(300 / k) * k;
+        gridSizeSlider.step = board ? 2 : k;
+        gridSizeSlider.value = board ? state.gridCount : outerCount();
+        updateUI(false);
+        state.needsRender = true;
+      }
+
+      geometryMode.addEventListener('change', () => {
+        state.geometry = geometryMode.value;
+        if (state.geometry === 'spiral') state.ringCount = Math.max(34, state.ringCount);
+        updateGeometryControls();
+      });
+
+      whorlSize.addEventListener('change', () => {
+        if (whorlSize.value !== '' && whorlSize.validity.valid) state.whorlSize = whorlSize.valueAsNumber;
+        whorlSize.value = state.whorlSize;
+        updateGeometryControls();
+      });
+      turnPreset.addEventListener('change', () => {
+        state.turnPreset = turnPreset.value;
+        updateGeometryControls();
+      });
+      whorlTurn.addEventListener('change', () => {
+        state.whorlTurn = whorlTurn.value;
+        updateGeometryControls();
+      });
+      turnDegrees.addEventListener('change', () => {
+        if (turnDegrees.value !== '' && turnDegrees.validity.valid) state.turnDegrees = turnDegrees.valueAsNumber;
+        turnDegrees.value = state.turnDegrees;
+        updateGeometryControls();
+      });
+
+      motionButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.motion = btn.dataset.motion;
+          motionButtons.forEach((b) => b.classList.remove('edge-btn-active'));
+          btn.classList.add('edge-btn-active');
+          updateUI(false);
+          state.needsRender = true;
+        });
+      });
+
+      paletteModeSelect.addEventListener('change', (e) => {
+        state.paletteMode = e.target.value;
+        state.totalBeats = 0;
+        state.phaseTheta = 0;
+        if (state.paletteMode === 'achromatic') {
+          state.surroundDepth = 1.0;
+          surroundDepthSlider.value = '100';
+        } else {
+          state.surroundDepth = 0.0;
+          surroundDepthSlider.value = '0';
+        }
+        updateUI(true);
+        state.needsRender = true;
+      });
+
+      surroundWidthSlider.addEventListener('input', (e) => {
+        state.surroundWidthPct = Number(e.target.value);
+        updateUI(false);
+        state.needsRender = true;
+      });
+
+      surroundDepthSlider.addEventListener('input', (e) => {
+        state.surroundDepth = Number(e.target.value) / 100;
+        updateUI(true);
+        state.needsRender = true;
+      });
+
+      surroundDepthPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.surroundDepth);
+          state.surroundDepth = val / 100;
+          surroundDepthSlider.value = String(val);
+          updateUI(true);
+          state.needsRender = true;
+        });
+      });
+
+      centerDepthSlider.addEventListener('input', (e) => {
+        state.centerDepth = Number(e.target.value) / 100;
+        updateUI(true);
+        state.needsRender = true;
+      });
+
+      centerDepthPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.centerDepth);
+          state.centerDepth = val / 100;
+          centerDepthSlider.value = String(val);
+          updateUI(true);
+          state.needsRender = true;
+        });
+      });
+
+      speedSlider.addEventListener('input', (e) => {
+        state.cycleHz = Number(e.target.value);
+        updateUI(false);
+      });
+
+      smoothWaveBtn.addEventListener('click', () => {
+        state.smoothWave = true;
+        updateUI(false);
+        state.needsRender = true;
+      });
+
+      steppedWaveBtn.addEventListener('click', () => {
+        state.smoothWave = false;
+        state.phaseTheta = state.totalBeats * (Math.PI / 2);
+        updateUI(false);
+        state.needsRender = true;
+      });
+
+      gridSizeSlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        if (state.geometry !== 'checkerboard') {
+          state.ringCount = val;
+        } else {
+          state.gridCount = val;
+        }
+        updateUI(false);
+        state.needsRender = true;
+      });
+
+      function updateCircleDiameters() {
+        state.centerDiameter = centerDiameterSlider.valueAsNumber;
+        minDiameterSlider.max = state.centerDiameter;
+        state.minDiameter = minDiameterSlider.valueAsNumber;
+        centerDiameterSlider.setAttribute('aria-valuetext', `${state.centerDiameter} px`);
+        minDiameterSlider.setAttribute('aria-valuetext', `${state.minDiameter} px`);
+        updateUI(false);
+        state.needsRender = true;
+      }
+
+      centerDiameterSlider.addEventListener('input', updateCircleDiameters);
+      minDiameterSlider.addEventListener('input', updateCircleDiameters);
+
+      thicknessSlider.addEventListener('input', (e) => {
+        state.edgeThickness = Number(e.target.value);
+        updateUI(false);
+        state.needsRender = true;
+      });
+
+      contrastSlider.addEventListener('input', (e) => {
+        state.contrast = Number(e.target.value) / 100;
+        updateUI(true);
+        state.needsRender = true;
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        state.isPlaying = !state.isPlaying;
+        state.lastFrameTime = performance.now();
+        updateUI(false);
+      });
+
+      stepBtn.addEventListener('click', () => {
+        state.isPlaying = false;
+        state.totalBeats += 1;
+        state.phaseTheta = state.totalBeats * (Math.PI / 2);
+        updateUI(false);
+        state.needsRender = true;
+      });
+
+      pinToggleBtn.addEventListener('click', () => {
+        state.showPins = !state.showPins;
+        updateUI(false);
+        state.needsRender = true;
+      });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+      });
+
+      function init() {
+        resizeCanvas();
+        updateUI(true);
+        renderCanvas();
+        state.needsRender = false;
+        requestAnimationFrame(animationLoop);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
