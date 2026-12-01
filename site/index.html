@@ -26,12 +26,94 @@
       border-color: #38bdf8 !important;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
     }
+    #ringMotionControls {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: .25rem;
+    }
+    .motion-btn {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: .125rem;
+      font-size: 1.125rem;
+      line-height: 1;
+    }
+    #desktopMotionSlot[hidden] {
+      display: none;
+    }
+    @media (max-width: 1023px) {
+      #headerStatus {
+        display: none;
+      }
+      #canvasContainer {
+        flex: none;
+        min-height: 0;
+        height: min(calc(100vw - 2rem), clamp(132px, calc(100svh - 330px), 440px));
+      }
+      #mobileMotionSlot #motionPanel {
+        gap: .375rem;
+        padding: .5rem;
+        border: 1px solid #27272a;
+        border-radius: 1rem;
+        background: #18181b;
+      }
+      #mobileMotionSlot #edgeSectionSubtitle {
+        display: none;
+      }
+    }
+    @media (max-width: 479px) {
+      #canvasReadouts {
+        gap: .25rem;
+      }
+      #canvasReadouts > div {
+        padding: .25rem .375rem;
+        font-size: 10px;
+      }
+      #colorTelemetry {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .25rem;
+        max-width: 100%;
+        padding: .25rem .375rem;
+        font-size: 10px;
+      }
+      #colorTelemetry > span {
+        display: none;
+      }
+      #colorTelemetry > div {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: .25rem;
+        row-gap: 0;
+      }
+      #colorTelemetry > div > :last-child {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) and (max-height: 500px) {
+      #labHeader {
+        padding-block: .5rem;
+      }
+      #labHeader h1 + p {
+        display: none;
+      }
+      #workspace {
+        padding-block: .5rem;
+      }
+      #canvasContainer {
+        height: clamp(100px, calc(100svh - 225px), 275px);
+      }
+      #mobileMotionSlot #ringMotionControls {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-sky-500/30">
 
   <!-- Top Navigation / Header -->
-  <header class="border-b border-zinc-800/80 bg-zinc-900/90 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <header id="labHeader" class="border-b border-zinc-800/80 bg-zinc-900/90 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3">
       <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-inner">
         <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
@@ -45,7 +127,7 @@
       </div>
     </div>
 
-    <div class="flex items-center gap-2 text-xs font-mono-code">
+    <div id="headerStatus" class="flex items-center gap-2 text-xs font-mono-code">
       <span class="px-2.5 py-1 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-300">
         Surround: <span id="bgHexBadge" class="text-zinc-100 font-semibold">#808080</span>
       </span>
@@ -57,7 +139,7 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+  <main id="workspace" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-6 max-w-7xl w-full mx-auto">
 
     <!-- Left/Top: Stimulus Canvas Viewport -->
     <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-3">
@@ -65,7 +147,7 @@
         <canvas id="illusionCanvas" style="display:block;width:100%;height:100%;"></canvas>
 
         <!-- Subtle Telemetry Overlay -->
-        <div class="absolute top-3 left-3 pointer-events-none flex flex-wrap gap-2">
+        <div id="canvasReadouts" class="absolute top-3 left-3 pointer-events-none flex flex-wrap gap-2">
           <div id="gridTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
             Whorled (61 Circles)
           </div>
@@ -76,7 +158,7 @@
 
         <!-- Bottom Color Swatch Telemetry -->
         <div class="absolute bottom-3 left-3 right-3 pointer-events-none flex flex-wrap items-center justify-between gap-2">
-          <div class="px-3 py-1.5 rounded-xl bg-zinc-950/85 border border-white/10 flex items-center gap-3 text-xs font-mono-code">
+          <div id="colorTelemetry" class="px-3 py-1.5 rounded-xl bg-zinc-950/85 border border-white/10 flex items-center gap-3 text-xs font-mono-code">
             <div class="flex items-center gap-1.5">
               <span id="fillSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
               <span class="text-zinc-400">Center:</span>
@@ -101,6 +183,8 @@
           </div>
         </div>
       </div>
+
+      <div id="mobileMotionSlot" hidden></div>
 
       <!-- Color Sequence Strip -->
       <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-3 flex flex-wrap items-center justify-between gap-3">
@@ -150,107 +234,78 @@
         <label id="angleControl" hidden class="text-xs text-zinc-300">Rotation per step (degrees)
           <input id="turnDegrees" type="number" min="-360" max="360" step="any" value="27.5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
         </label>
-        <div class="h-px bg-zinc-800 my-0.5"></div>
+        <div id="desktopMotionSlot" class="flex flex-col gap-3">
+          <div class="h-px bg-zinc-800 my-0.5"></div>
+          <div id="motionPanel" class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <label id="edgeSectionTitle" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">1. Spiral Apparent Motion</label>
+              <span id="activeEdgeLabel" class="text-xs font-mono-code text-sky-400 font-semibold">Clockwise (↻)</span>
+            </div>
+            <p id="edgeSectionSubtitle" class="text-[11px] text-zinc-500 -mt-1">Anchored by a central circle with area-matched cosine-bell arm tapering.</p>
 
-        <div class="flex items-center justify-between">
-          <label id="edgeSectionTitle" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">1. Spiral Apparent Motion</label>
-          <span id="activeEdgeLabel" class="text-xs font-mono-code text-sky-400 font-semibold">Clockwise (↻)</span>
-        </div>
-        <p id="edgeSectionSubtitle" class="text-[11px] text-zinc-500 -mt-1">Anchored by a central circle with area-matched cosine-bell arm tapering.</p>
-
-        <!-- Motion Controls -->
-        <div id="ringMotionControls" class="flex flex-col gap-2 my-1">
-          <!-- Rotary & Radial -->
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-motion="cw" class="motion-btn edge-btn-active py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-200 transition flex items-center justify-center gap-1.5">
-              <span class="text-sm">↻</span>
-              <span>Clockwise</span>
-            </button>
-            <button type="button" data-motion="ccw" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span class="text-sm">↺</span>
-              <span>Counter-CW</span>
-            </button>
-            <button type="button" data-motion="inward" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span class="text-sm">◎</span>
-              <span>Radially inward</span>
-            </button>
-            <button type="button" data-motion="outward" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span class="text-sm">☼</span>
-              <span>Radially outward</span>
-            </button>
-          </div>
-
-          <!-- 8-Way Global Directional Drift -->
-          <div class="grid grid-cols-3 gap-1.5 max-w-[240px] mx-auto w-full">
-            <button type="button" data-motion="top-left" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>↖</span>
-              <span class="text-[10px] text-zinc-400">Top-L</span>
-            </button>
-            <button type="button" data-motion="top" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>↑</span>
-              <span class="text-[10px] text-zinc-400">Up</span>
-            </button>
-            <button type="button" data-motion="top-right" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>↗</span>
-              <span class="text-[10px] text-zinc-400">Top-R</span>
-            </button>
-
-            <button type="button" data-motion="left" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>←</span>
-              <span class="text-[10px] text-zinc-400">Left</span>
-            </button>
-            <button type="button" data-motion="none" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>✕</span>
-              <span class="text-[10px] text-zinc-400">None</span>
-            </button>
-            <button type="button" data-motion="right" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>→</span>
-              <span class="text-[10px] text-zinc-400">Right</span>
-            </button>
-
-            <button type="button" data-motion="bottom-left" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>↙</span>
-              <span class="text-[10px] text-zinc-400">Bot-L</span>
-            </button>
-            <button type="button" data-motion="bottom" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>↓</span>
-              <span class="text-[10px] text-zinc-400">Down</span>
-            </button>
-            <button type="button" data-motion="bottom-right" class="motion-btn p-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex flex-col items-center justify-center gap-0.5">
-              <span>↘</span>
-              <span class="text-[10px] text-zinc-400">Bot-R</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-motion="grow" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span>⤢</span>
-              <span>Grow</span>
-            </button>
-            <button type="button" data-motion="shrink" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span>⤡</span>
-              <span>Shrink</span>
-            </button>
-            <button type="button" data-motion="alt-cols" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span>⇄</span>
-              <span>Alt Cols</span>
-            </button>
-            <button type="button" data-motion="alt-rows" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span>⇅</span>
-              <span>Alt Rows</span>
-            </button>
-          </div>
-
-          <!-- Wide & Tall Anisotropic Stretch -->
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-motion="stretch-v" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span>⇕</span>
-              <span>Tall (↔↓ ↕↑)</span>
-            </button>
-            <button type="button" data-motion="stretch-h" class="motion-btn py-2 px-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-xs font-medium text-zinc-300 transition flex items-center justify-center gap-1.5">
-              <span>⇔</span>
-              <span>Wide (↔↑ ↕↓)</span>
-            </button>
+            <div id="ringMotionControls" role="group" aria-labelledby="edgeSectionTitle">
+              <button type="button" data-motion="cw" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition edge-btn-active">
+                <span aria-hidden="true">↻</span>
+              </button>
+              <button type="button" data-motion="ccw" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↺</span>
+              </button>
+              <button type="button" data-motion="inward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">◎</span>
+              </button>
+              <button type="button" data-motion="outward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">☼</span>
+              </button>
+              <button type="button" data-motion="top-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↖</span>
+              </button>
+              <button type="button" data-motion="top" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↑</span>
+              </button>
+              <button type="button" data-motion="top-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" data-motion="left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">←</span>
+              </button>
+              <button type="button" data-motion="none" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">✕</span>
+              </button>
+              <button type="button" data-motion="right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" data-motion="bottom-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↙</span>
+              </button>
+              <button type="button" data-motion="bottom" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↓</span>
+              </button>
+              <button type="button" data-motion="bottom-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↘</span>
+              </button>
+              <button type="button" data-motion="grow" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 9 4 4 M4 9V4h5 M15 9l5-5 M15 4h5v5 M9 15l-5 5 M4 15v5h5 M15 15l5 5 M15 20h5v-5"/>
+                </svg>
+              </button>
+              <button type="button" data-motion="shrink" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4l5 5 M4 9h5V4 M20 4l-5 5 M15 4v5h5 M4 20l5-5 M4 15h5v5 M20 20l-5-5 M15 20v-5h5"/>
+                </svg>
+              </button>
+              <button type="button" data-motion="alt-cols" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">⇄</span>
+              </button>
+              <button type="button" data-motion="alt-rows" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">⇅</span>
+              </button>
+              <button type="button" data-motion="stretch-v" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">⇕</span>
+              </button>
+              <button type="button" data-motion="stretch-h" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">⇔</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -561,6 +616,10 @@
       const edgeSectionTitle = document.getElementById('edgeSectionTitle');
       const edgeSectionSubtitle = document.getElementById('edgeSectionSubtitle');
       const motionButtons = document.querySelectorAll('.motion-btn');
+      const motionPanel = document.getElementById('motionPanel');
+      const desktopMotionSlot = document.getElementById('desktopMotionSlot');
+      const mobileMotionSlot = document.getElementById('mobileMotionSlot');
+      const mobileLayout = window.matchMedia('(max-width: 1023px)');
       const whorlSize = document.getElementById('whorlSize');
       const whorlTurn = document.getElementById('whorlTurn');
       const turnPreset = document.getElementById('turnPreset');
@@ -1361,7 +1420,8 @@
         const centerY = height / 2;
 
         if (state.geometry !== 'checkerboard') {
-          const maxRadius = Math.max(90, Math.min(width, height) * 0.46);
+          const radius = Math.min(width, height) * 0.46;
+          const maxRadius = mobileLayout.matches ? radius : Math.max(90, radius);
           const centerRadius = drawConcentricCircleField(centerX, centerY, maxRadius);
 
           ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
@@ -1479,10 +1539,17 @@
       });
 
       motionButtons.forEach((btn) => {
+        const label = MOTION_LABELS[btn.dataset.motion];
+        btn.title = label;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('aria-pressed', String(btn.dataset.motion === state.motion));
         btn.addEventListener('click', () => {
           state.motion = btn.dataset.motion;
-          motionButtons.forEach((b) => b.classList.remove('edge-btn-active'));
-          btn.classList.add('edge-btn-active');
+          motionButtons.forEach((button) => {
+            const active = button === btn;
+            button.classList.toggle('edge-btn-active', active);
+            button.setAttribute('aria-pressed', String(active));
+          });
           updateUI(false);
           state.needsRender = true;
         });
@@ -1624,7 +1691,25 @@
         resizeCanvas();
       });
 
+      function syncMotionPanel() {
+        const mobile = mobileLayout.matches;
+        const nextSlot = mobile ? mobileMotionSlot : desktopMotionSlot;
+        const focused = document.activeElement;
+        if (nextSlot !== motionPanel.parentElement) {
+          nextSlot.append(motionPanel);
+        }
+        desktopMotionSlot.hidden = mobile;
+        mobileMotionSlot.hidden = !mobile;
+        if (motionPanel.contains(focused)) focused.focus({preventScroll: true});
+      }
+
+      mobileLayout.addEventListener('change', () => {
+        syncMotionPanel();
+        resizeCanvas();
+      });
+
       function init() {
+        syncMotionPanel();
         resizeCanvas();
         updateGeometryControls();
         renderCanvas();
