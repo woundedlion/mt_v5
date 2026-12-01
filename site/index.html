@@ -385,6 +385,21 @@
           </select>
         </label>
 
+        <div id="circleSpacingControl">
+          <div class="flex flex-col gap-1.5">
+            <label for="circleSpacingMode" class="text-xs text-zinc-300">Circle Spacing</label>
+            <select id="circleSpacingMode" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+              <option value="radius">Relative to radius</option>
+              <option value="pixels">Fixed pixels</option>
+            </select>
+            <div class="flex justify-between text-xs">
+              <label for="circleSpacingSlider" class="text-zinc-300">Gap</label>
+              <span id="circleSpacingLabel" class="font-mono-code text-sky-400 font-semibold">10% of radius</span>
+            </div>
+            <input id="circleSpacingSlider" type="range" min="0" max="100" step="1" value="10" aria-valuetext="10% of radius" class="w-full cursor-pointer">
+          </div>
+        </div>
+
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
             <span class="text-zinc-300">Rim / Edge Thickness</span>
@@ -534,6 +549,9 @@
         centerDiameter: 161,
         minDiameter: 44,
         taperCurve: 'cosine',
+        spacingMode: 'radius',
+        spacingPercent: 10,
+        spacingPixels: 4,
         paletteMode: 'balanced-4',
         cycleHz: 4.0,
         surroundWidthPct: 100,
@@ -598,6 +616,10 @@
       const circleFitLabel = document.getElementById('circleFitLabel');
       const taperCurveControl = document.getElementById('taperCurveControl');
       const taperCurve = document.getElementById('taperCurve');
+      const circleSpacingControl = document.getElementById('circleSpacingControl');
+      const circleSpacingMode = document.getElementById('circleSpacingMode');
+      const circleSpacingSlider = document.getElementById('circleSpacingSlider');
+      const circleSpacingLabel = document.getElementById('circleSpacingLabel');
       const thicknessSlider = document.getElementById('thicknessSlider');
       const thicknessLabel = document.getElementById('thicknessLabel');
       const contrastSlider = document.getElementById('contrastSlider');
@@ -1024,6 +1046,9 @@
         const rotation = rotationPerStep(k);
         const centerRadius = state.centerDiameter / 2;
         const minRadius = state.minDiameter / 2;
+        const radiusScale = state.spacingMode === 'radius' ? 1 + state.spacingPercent / 200 : 1;
+        const radiusPadding = state.spacingMode === 'pixels' ? state.spacingPixels / 2 : 0;
+        const centerClearanceRadius = centerRadius * radiusScale + radiusPadding;
         const rows = [];
         const circles = [{distance: 0, angle: 0, radius: centerRadius}];
         let previous = 0;
@@ -1031,14 +1056,15 @@
         for (let n = 1; n <= steps; n++) {
           const angle = n * rotation;
           const radius = taperedRadius(n / steps, centerRadius, minRadius);
-          let distance = Math.max(previous, centerRadius + radius);
-          if (k > 1) distance = Math.max(distance, radius / Math.sin(Math.PI / k));
+          const clearanceRadius = radius * radiusScale + radiusPadding;
+          let distance = Math.max(previous, centerClearanceRadius + clearanceRadius);
+          if (k > 1) distance = Math.max(distance, clearanceRadius / Math.sin(Math.PI / k));
           const exclusions = [];
           for (const row of rows) {
             // Only the nearest angular copy of each whorl can limit this ray.
             const phase = (angle - row.angle) * k;
             const delta = Math.atan2(Math.sin(phase), Math.cos(phase)) / k;
-            const disc = (radius + row.radius) ** 2 - (row.distance * Math.sin(delta)) ** 2;
+            const disc = (clearanceRadius + row.clearanceRadius) ** 2 - (row.distance * Math.sin(delta)) ** 2;
             if (disc <= 0) continue;
             const along = row.distance * Math.cos(delta);
             const half = Math.sqrt(disc);
@@ -1048,7 +1074,7 @@
           for (const [lo, hi] of exclusions) {
             if (distance >= lo && distance < hi) distance = hi;
           }
-          rows.push({angle, radius, distance});
+          rows.push({angle, clearanceRadius, distance});
           previous = distance;
           edge = Math.max(edge, distance + radius);
           for (let j = 0; j < k; j++) circles.push({distance, radius, angle: angle + j * 2 * Math.PI / k});
@@ -1062,7 +1088,7 @@
       }
 
       function getSpiralNodes(centerX, centerY, maxRadius) {
-        const key = `${centerX.toFixed(1)}|${centerY.toFixed(1)}|${maxRadius.toFixed(1)}|${state.geometry}|${state.whorlSize}|${state.whorlTurn}|${state.turnPreset}|${state.turnDegrees}|${state.ringCount}|${state.centerDiameter}|${state.minDiameter}|${state.taperCurve}|${state.motion}|${state.edgeThickness}`;
+        const key = `${centerX.toFixed(1)}|${centerY.toFixed(1)}|${maxRadius.toFixed(1)}|${state.geometry}|${state.whorlSize}|${state.whorlTurn}|${state.turnPreset}|${state.turnDegrees}|${state.ringCount}|${state.centerDiameter}|${state.minDiameter}|${state.taperCurve}|${state.spacingMode}|${state.spacingPercent}|${state.spacingPixels}|${state.motion}|${state.edgeThickness}`;
         if (key === state.cachedSpiralKey && state.cachedSpiralNodes.length === outerCount() + 1) {
           return state.cachedSpiralNodes;
         }
@@ -1088,7 +1114,8 @@
         if (scale < 1) {
           const center = (state.centerDiameter * scale).toFixed(1);
           const minimum = (state.minDiameter * scale).toFixed(1);
-          circleFitLabel.textContent = `Fit to canvas at ${center} px center and ${minimum} px minimum.`;
+          const fittedGap = state.spacingMode === 'pixels' ? ` with a ${(state.spacingPixels * scale).toFixed(1)} px gap` : '';
+          circleFitLabel.textContent = `Fit to canvas at ${center} px center and ${minimum} px minimum${fittedGap}.`;
         }
         const nodes = new Array(count + 1);
         for (let i = 0; i <= count; i++) {
@@ -1468,6 +1495,7 @@
         document.getElementById('angleControl').hidden = !hasTurn || state.turnPreset !== 'custom';
         const board = state.geometry === 'checkerboard';
         taperCurveControl.hidden = board;
+        circleSpacingControl.hidden = board;
         const k = groupSize();
         const minOuterCount = state.geometry === 'distichous' ? 3 : 34;
         gridSizeSlider.min = board ? 2 : k > 1 ? k : minOuterCount;
@@ -1617,6 +1645,29 @@
 
       taperCurve.addEventListener('change', () => {
         state.taperCurve = taperCurve.value;
+        state.needsRender = true;
+      });
+
+      function updateCircleSpacingLabel() {
+        const amount = circleSpacingSlider.value;
+        const label = state.spacingMode === 'radius' ? `${amount}% of radius` : `${amount} px`;
+        circleSpacingLabel.textContent = label;
+        circleSpacingSlider.setAttribute('aria-valuetext', label);
+      }
+
+      circleSpacingMode.addEventListener('change', () => {
+        state.spacingMode = circleSpacingMode.value;
+        const relative = state.spacingMode === 'radius';
+        circleSpacingSlider.max = relative ? 100 : 40;
+        circleSpacingSlider.value = relative ? state.spacingPercent : state.spacingPixels;
+        updateCircleSpacingLabel();
+        state.needsRender = true;
+      });
+
+      circleSpacingSlider.addEventListener('input', () => {
+        if (state.spacingMode === 'radius') state.spacingPercent = circleSpacingSlider.valueAsNumber;
+        else state.spacingPixels = circleSpacingSlider.valueAsNumber;
+        updateCircleSpacingLabel();
         state.needsRender = true;
       });
 
