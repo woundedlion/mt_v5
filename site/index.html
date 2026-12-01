@@ -359,6 +359,14 @@
           <p id="circleFitLabel" hidden class="text-[11px] text-zinc-400"></p>
         </div>
 
+        <label id="taperCurveControl" class="text-xs text-zinc-300">Taper Curve
+          <select id="taperCurve" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+            <option value="cosine">Cosine bell</option>
+            <option value="exponential">Exponential</option>
+            <option value="gaussian">Gaussian</option>
+          </select>
+        </label>
+
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
             <span class="text-zinc-300">Rim / Edge Thickness</span>
@@ -509,6 +517,7 @@
         ringCount: 60,
         centerDiameter: 161,
         minDiameter: 44,
+        taperCurve: 'cosine',
         paletteMode: 'balanced-4',
         cycleHz: 4.0,
         surroundWidthPct: 100,
@@ -567,6 +576,8 @@
       const minDiameterSlider = document.getElementById('minDiameterSlider');
       const minDiameterLabel = document.getElementById('minDiameterLabel');
       const circleFitLabel = document.getElementById('circleFitLabel');
+      const taperCurveControl = document.getElementById('taperCurveControl');
+      const taperCurve = document.getElementById('taperCurve');
       const thicknessSlider = document.getElementById('thicknessSlider');
       const thicknessLabel = document.getElementById('thicknessLabel');
       const contrastSlider = document.getElementById('contrastSlider');
@@ -943,7 +954,15 @@
         if (side.includes('right')) ctx.fillRect(x + w - t, y, t, h);
       }
 
-      function bellTaper(u, centerRadius, minRadius) {
+      function taperedRadius(u, centerRadius, minRadius) {
+        if (u === 1) return minRadius;
+        if (state.taperCurve === 'exponential') return centerRadius * (minRadius / centerRadius) ** u;
+        if (state.taperCurve === 'gaussian') {
+          const decay = -6;
+          const tail = Math.exp(decay);
+          const weight = (Math.exp(decay * u * u) - tail) / (1 - tail);
+          return minRadius + (centerRadius - minRadius) * weight;
+        }
         const c = Math.cos(u * Math.PI * 0.5);
         return minRadius + (centerRadius - minRadius) * c * c;
       }
@@ -983,7 +1002,7 @@
         let edge = centerRadius;
         for (let n = 1; n <= steps; n++) {
           const angle = n * rotation;
-          const radius = bellTaper(n / steps, centerRadius, minRadius);
+          const radius = taperedRadius(n / steps, centerRadius, minRadius);
           let distance = Math.max(previous, centerRadius + radius);
           if (k > 1) distance = Math.max(distance, radius / Math.sin(Math.PI / k));
           const exclusions = [];
@@ -1015,7 +1034,7 @@
       }
 
       function getSpiralNodes(centerX, centerY, maxRadius) {
-        const key = `${centerX.toFixed(1)}|${centerY.toFixed(1)}|${maxRadius.toFixed(1)}|${state.geometry}|${state.whorlSize}|${state.whorlTurn}|${state.turnPreset}|${state.turnDegrees}|${state.ringCount}|${state.centerDiameter}|${state.minDiameter}|${state.motion}|${state.edgeThickness}`;
+        const key = `${centerX.toFixed(1)}|${centerY.toFixed(1)}|${maxRadius.toFixed(1)}|${state.geometry}|${state.whorlSize}|${state.whorlTurn}|${state.turnPreset}|${state.turnDegrees}|${state.ringCount}|${state.centerDiameter}|${state.minDiameter}|${state.taperCurve}|${state.motion}|${state.edgeThickness}`;
         if (key === state.cachedSpiralKey && state.cachedSpiralNodes.length === outerCount() + 1) {
           return state.cachedSpiralNodes;
         }
@@ -1423,6 +1442,7 @@
         document.getElementById('turnControl').hidden = !hasTurn;
         document.getElementById('angleControl').hidden = !hasTurn || state.turnPreset !== 'custom';
         const board = state.geometry === 'checkerboard';
+        taperCurveControl.hidden = board;
         const k = groupSize();
         const minOuterCount = state.geometry === 'distichous' ? 3 : 34;
         gridSizeSlider.min = board ? 2 : k > 1 ? k : minOuterCount;
@@ -1562,6 +1582,11 @@
 
       centerDiameterSlider.addEventListener('input', updateCircleDiameters);
       minDiameterSlider.addEventListener('input', updateCircleDiameters);
+
+      taperCurve.addEventListener('change', () => {
+        state.taperCurve = taperCurve.value;
+        state.needsRender = true;
+      });
 
       thicknessSlider.addEventListener('input', (e) => {
         state.edgeThickness = Number(e.target.value);
