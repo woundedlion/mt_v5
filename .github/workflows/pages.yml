@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -32,9 +33,34 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload the Motion Lab
+        id: upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Wait for the Pages artifact
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          if [[ -z "$ARTIFACT_ID" ]]; then
+            echo "::error::The Pages upload did not return an artifact ID."
+            exit 1
+          fi
+
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"
+          for attempt in {1..10}; do
+            if ids=$(gh api "$endpoint" --jq '.artifacts[] | select(.expired == false) | .id') &&
+                grep -Fxq -- "$ARTIFACT_ID" <<< "$ids"; then
+              exit 0
+            fi
+            if (( attempt < 10 )); then
+              sleep 3
+            fi
+          done
+
+          echo "::error::Pages artifact $ARTIFACT_ID was not listed after 10 attempts."
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
