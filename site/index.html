@@ -67,7 +67,7 @@
         <!-- Subtle Telemetry Overlay -->
         <div class="absolute top-3 left-3 pointer-events-none flex flex-wrap gap-2">
           <div id="gridTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
-            Spiral (145 Circles)
+            Whorled (61 Circles)
           </div>
           <div id="frameTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
             Beat 1/8 • 4.0 Hz
@@ -118,20 +118,20 @@
           <label for="geometryMode" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Stimulus Geometry</label>
           <select id="geometryMode" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-sky-500">
             <optgroup label="Phyllotaxis">
-              <option value="spiral" selected>Spiral</option>
+              <option value="spiral">Spiral</option>
               <option value="multijugate">Multijugate spiral</option>
               <option value="distichous">Distichous (two ranks)</option>
-              <option value="whorled">Whorled</option>
+              <option value="whorled" selected>Whorled</option>
               <option value="decussate">Decussate (opposite pairs)</option>
             </optgroup>
             <option value="checkerboard">Checkerboard Squares (Dual Mirrored)</option>
           </select>
         </div>
 
-        <label id="whorlControl" hidden class="text-xs text-zinc-300">Circles per whorl
+        <label id="whorlControl" class="text-xs text-zinc-300">Circles per whorl
           <input id="whorlSize" type="number" min="2" max="128" step="1" value="5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
         </label>
-        <label id="whorlTurnControl" hidden class="text-xs text-zinc-300">Whorl rotation
+        <label id="whorlTurnControl" class="text-xs text-zinc-300">Whorl rotation
           <select id="whorlTurn" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
             <option value="spiral">Spiral</option>
             <option value="alternating">Alternating half-step</option>
@@ -336,26 +336,26 @@
 
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
-            <span id="gridSizeTitle" class="text-zinc-300">Outer Spiral Circles (+1 Center)</span>
-            <span id="gridSizeLabel" class="font-mono-code text-sky-400 font-semibold">144 + 1 Center</span>
+            <span id="gridSizeTitle" class="text-zinc-300">Outer circles (whole whorls)</span>
+            <span id="gridSizeLabel" class="font-mono-code text-sky-400 font-semibold">60 + 1 Center</span>
           </div>
-          <input id="gridSizeSlider" type="range" min="34" max="300" step="1" value="144" class="w-full cursor-pointer">
+          <input id="gridSizeSlider" type="range" min="5" max="300" step="5" value="60" class="w-full cursor-pointer">
         </div>
 
         <div id="centerDiameterControl" class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
             <label for="centerDiameterSlider" class="text-zinc-300">Center Circle Diameter</label>
-            <span id="centerDiameterLabel" class="font-mono-code text-sky-400 font-semibold">60 px</span>
+            <span id="centerDiameterLabel" class="font-mono-code text-sky-400 font-semibold">161 px</span>
           </div>
-          <input id="centerDiameterSlider" type="range" min="2" max="240" step="1" value="60" aria-valuetext="60 px" class="w-full cursor-pointer">
+          <input id="centerDiameterSlider" type="range" min="2" max="240" step="1" value="161" aria-valuetext="161 px" class="w-full cursor-pointer">
         </div>
 
         <div id="minDiameterControl" class="flex flex-col gap-1.5">
           <div class="flex justify-between text-xs">
             <label for="minDiameterSlider" class="text-zinc-300">Minimum Outer Circle Diameter</label>
-            <span id="minDiameterLabel" class="font-mono-code text-sky-400 font-semibold">14 px</span>
+            <span id="minDiameterLabel" class="font-mono-code text-sky-400 font-semibold">44 px</span>
           </div>
-          <input id="minDiameterSlider" type="range" min="1" max="60" step="1" value="14" aria-valuetext="14 px" class="w-full cursor-pointer">
+          <input id="minDiameterSlider" type="range" min="1" max="161" step="1" value="44" aria-valuetext="44 px" class="w-full cursor-pointer">
           <p id="circleFitLabel" hidden class="text-[11px] text-zinc-400"></p>
         </div>
 
@@ -500,15 +500,15 @@
         totalBeats: 0,
         phaseTheta: 0,
         smoothWave: true,
-        geometry: 'spiral',
+        geometry: 'whorled',
         motion: 'cw',
         whorlSize: 5,
         whorlTurn: 'spiral',
         turnPreset: 'golden',
         turnDegrees: 27.5,
-        ringCount: 144,
-        centerDiameter: 60,
-        minDiameter: 14,
+        ringCount: 60,
+        centerDiameter: 161,
+        minDiameter: 44,
         paletteMode: 'balanced-4',
         cycleHz: 4.0,
         surroundWidthPct: 100,
@@ -1601,7 +1601,7 @@
 
       function init() {
         resizeCanvas();
-        updateUI(true);
+        updateGeometryControls();
         renderCanvas();
         state.needsRender = false;
         requestAnimationFrame(animationLoop);
