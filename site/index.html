@@ -29,8 +29,30 @@
     #ringMotionControls {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-areas:
+        "cw pad pad pad ccw"
+        "grow pad pad pad shrink"
+        "alt-cols pad pad pad alt-rows"
+        ". stretch-v outward stretch-h .";
+      grid-auto-rows: minmax(44px, auto);
       gap: .25rem;
     }
+    #motionDirectionPad {
+      grid-area: pad;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(44px, 1fr));
+      gap: .25rem;
+    }
+    #ringMotionControls > [data-motion="cw"] { grid-area: cw; }
+    #ringMotionControls > [data-motion="ccw"] { grid-area: ccw; }
+    #ringMotionControls > [data-motion="outward"] { grid-area: outward; }
+    #ringMotionControls > [data-motion="grow"] { grid-area: grow; }
+    #ringMotionControls > [data-motion="shrink"] { grid-area: shrink; }
+    #ringMotionControls > [data-motion="alt-cols"] { grid-area: alt-cols; }
+    #ringMotionControls > [data-motion="alt-rows"] { grid-area: alt-rows; }
+    #ringMotionControls > [data-motion="stretch-v"] { grid-area: stretch-v; }
+    #ringMotionControls > [data-motion="stretch-h"] { grid-area: stretch-h; }
     .motion-btn {
       display: grid;
       place-items: center;
@@ -73,10 +95,14 @@
         padding-block: .5rem;
       }
       #canvasContainer {
-        height: clamp(100px, calc(100svh - 225px), 275px);
+        height: clamp(100px, calc(100svh - 255px), 275px);
       }
       #mobileMotionSlot #ringMotionControls {
-        grid-template-columns: repeat(10, minmax(0, 1fr));
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        grid-template-areas:
+          ". cw pad pad pad ccw ."
+          "grow outward pad pad pad . shrink"
+          "alt-cols stretch-v pad pad pad stretch-h alt-rows";
       }
     }
   </style>
@@ -210,41 +236,43 @@
             <p id="edgeSectionSubtitle" class="text-[11px] text-zinc-500 -mt-1">Anchored by a central circle with area-matched cosine-bell arm tapering.</p>
 
             <div id="ringMotionControls" role="group" aria-labelledby="edgeSectionTitle">
+              <div id="motionDirectionPad" role="group" aria-label="Direction pad">
+                <button type="button" data-motion="top-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">↖</span>
+                </button>
+                <button type="button" data-motion="top" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">↑</span>
+                </button>
+                <button type="button" data-motion="top-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" data-motion="left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button type="button" data-motion="inward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">◎</span>
+                </button>
+                <button type="button" data-motion="right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" data-motion="bottom-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">↙</span>
+                </button>
+                <button type="button" data-motion="bottom" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">↓</span>
+                </button>
+                <button type="button" data-motion="bottom-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                  <span aria-hidden="true">↘</span>
+                </button>
+              </div>
               <button type="button" data-motion="cw" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition edge-btn-active">
                 <span aria-hidden="true">↻</span>
               </button>
               <button type="button" data-motion="ccw" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
                 <span aria-hidden="true">↺</span>
               </button>
-              <button type="button" data-motion="inward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">◎</span>
-              </button>
               <button type="button" data-motion="outward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
                 <span aria-hidden="true">☼</span>
-              </button>
-              <button type="button" data-motion="top-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">↖</span>
-              </button>
-              <button type="button" data-motion="top" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">↑</span>
-              </button>
-              <button type="button" data-motion="top-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">↗</span>
-              </button>
-              <button type="button" data-motion="left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">←</span>
-              </button>
-              <button type="button" data-motion="right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">→</span>
-              </button>
-              <button type="button" data-motion="bottom-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">↙</span>
-              </button>
-              <button type="button" data-motion="bottom" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">↓</span>
-              </button>
-              <button type="button" data-motion="bottom-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">↘</span>
               </button>
               <button type="button" data-motion="grow" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
