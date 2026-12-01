@@ -402,7 +402,7 @@
             <span id="minDiameterLabel" class="font-mono-code text-sky-400 font-semibold">44 px</span>
           </div>
           <input id="minDiameterSlider" type="range" min="1" max="161" step="1" value="44" aria-valuetext="44 px" class="w-full cursor-pointer">
-          <p id="circleFitLabel" hidden class="text-[11px] text-zinc-400"></p>
+          <p id="circleFitLabel" class="text-[11px] text-zinc-400"></p>
         </div>
 
         <label id="taperCurveControl" class="text-xs text-zinc-300">Taper Curve
@@ -1074,9 +1074,6 @@
         const rotation = rotationPerStep(k);
         const centerRadius = state.centerDiameter / 2;
         const minRadius = state.minDiameter / 2;
-        const radiusScale = state.spacingMode === 'radius' ? 1 + state.spacingPercent / 200 : 1;
-        const radiusPadding = state.spacingMode === 'pixels' ? state.spacingPixels / 2 : 0;
-        const centerClearanceRadius = centerRadius * radiusScale + radiusPadding;
         const rows = [];
         const circles = [{distance: 0, angle: 0, radius: centerRadius}];
         let previous = 0;
@@ -1084,15 +1081,14 @@
         for (let n = 1; n <= steps; n++) {
           const angle = n * rotation;
           const radius = taperedRadius(n / steps, centerRadius, minRadius);
-          const clearanceRadius = radius * radiusScale + radiusPadding;
-          let distance = Math.max(previous, centerClearanceRadius + clearanceRadius);
-          if (k > 1) distance = Math.max(distance, clearanceRadius / Math.sin(Math.PI / k));
+          let distance = Math.max(previous, centerRadius + radius);
+          if (k > 1) distance = Math.max(distance, radius / Math.sin(Math.PI / k));
           const exclusions = [];
           for (const row of rows) {
             // Only the nearest angular copy of each whorl can limit this ray.
             const phase = (angle - row.angle) * k;
             const delta = Math.atan2(Math.sin(phase), Math.cos(phase)) / k;
-            const disc = (clearanceRadius + row.clearanceRadius) ** 2 - (row.distance * Math.sin(delta)) ** 2;
+            const disc = (radius + row.radius) ** 2 - (row.distance * Math.sin(delta)) ** 2;
             if (disc <= 0) continue;
             const along = row.distance * Math.cos(delta);
             const half = Math.sqrt(disc);
@@ -1102,7 +1098,7 @@
           for (const [lo, hi] of exclusions) {
             if (distance >= lo && distance < hi) distance = hi;
           }
-          rows.push({angle, clearanceRadius, distance});
+          rows.push({angle, radius, distance});
           previous = distance;
           edge = Math.max(edge, distance + radius);
           for (let j = 0; j < k; j++) circles.push({distance, radius, angle: angle + j * 2 * Math.PI / k});
@@ -1112,7 +1108,7 @@
           circle.distance *= scale;
           circle.radius *= scale;
         }
-        return {circles, scale};
+        return circles;
       }
 
       function getSpiralNodes(centerX, centerY, maxRadius) {
@@ -1137,17 +1133,20 @@
           'top-right': -Math.PI * 0.25
         };
 
-        const {circles, scale} = packedCircles(maxRadius);
-        circleFitLabel.hidden = scale === 1;
-        if (scale < 1) {
-          const center = (state.centerDiameter * scale).toFixed(1);
-          const minimum = (state.minDiameter * scale).toFixed(1);
-          const fittedGap = state.spacingMode === 'pixels' ? ` with a ${(state.spacingPixels * scale).toFixed(1)} px gap` : '';
-          circleFitLabel.textContent = `Fit to canvas at ${center} px center and ${minimum} px minimum${fittedGap}.`;
-        }
+        const circles = packedCircles(maxRadius);
+        const relativeSpacing = state.spacingMode === 'radius';
+        const radiusMultiplier = relativeSpacing ? 1 / (1 + state.spacingPercent / 200) : 1;
+        const lastRadius = circles[count].radius;
+        const minVisibleRadius = Math.min(0.5, lastRadius / 2);
+        const radiusInset = relativeSpacing ? 0 : Math.min(state.spacingPixels / 2, lastRadius - minVisibleRadius);
+        const center = (2 * (circles[0].radius * radiusMultiplier - radiusInset)).toFixed(1);
+        const minimum = (2 * (lastRadius * radiusMultiplier - radiusInset)).toFixed(1);
+        circleFitLabel.textContent = `Drawn center ${center} px · minimum ${minimum} px`;
+        updateCircleSpacingLabel(2 * radiusInset);
         const nodes = new Array(count + 1);
         for (let i = 0; i <= count; i++) {
-          const {distance, angle: theta, radius: r} = circles[i];
+          const {distance, angle: theta, radius} = circles[i];
+          const r = radius * radiusMultiplier - radiusInset;
           const cx = centerX + Math.cos(theta) * distance;
           const cy = centerY + Math.sin(theta) * distance;
           const rimThickness = Math.min(state.edgeThickness * 1.2, r * 0.42);
@@ -1676,9 +1675,12 @@
         state.needsRender = true;
       });
 
-      function updateCircleSpacingLabel() {
-        const amount = circleSpacingSlider.value;
-        const label = state.spacingMode === 'radius' ? `${amount}% of radius` : `${amount} px`;
+      function updateCircleSpacingLabel(appliedGap) {
+        let label = `${state.spacingPercent}% of radius`;
+        if (state.spacingMode === 'pixels') {
+          label = `${state.spacingPixels} px`;
+          if (appliedGap < state.spacingPixels) label += ` (${appliedGap.toFixed(1)} px applied)`;
+        }
         circleSpacingLabel.textContent = label;
         circleSpacingSlider.setAttribute('aria-valuetext', label);
       }
@@ -1688,14 +1690,12 @@
         const relative = state.spacingMode === 'radius';
         circleSpacingSlider.max = relative ? 100 : 40;
         circleSpacingSlider.value = relative ? state.spacingPercent : state.spacingPixels;
-        updateCircleSpacingLabel();
         state.needsRender = true;
       });
 
       circleSpacingSlider.addEventListener('input', () => {
         if (state.spacingMode === 'radius') state.spacingPercent = circleSpacingSlider.valueAsNumber;
         else state.spacingPixels = circleSpacingSlider.valueAsNumber;
-        updateCircleSpacingLabel();
         state.needsRender = true;
       });
 
