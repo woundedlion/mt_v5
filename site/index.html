@@ -62,35 +62,6 @@
         display: none;
       }
     }
-    @media (max-width: 479px) {
-      #canvasReadouts {
-        gap: .25rem;
-      }
-      #canvasReadouts > div {
-        padding: .25rem .375rem;
-        font-size: 10px;
-      }
-      #colorTelemetry {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: .25rem;
-        max-width: 100%;
-        padding: .25rem .375rem;
-        font-size: 10px;
-      }
-      #colorTelemetry > span {
-        display: none;
-      }
-      #colorTelemetry > div {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        column-gap: .25rem;
-        row-gap: 0;
-      }
-      #colorTelemetry > div > :last-child {
-        grid-column: 1 / -1;
-      }
-    }
     @media (min-width: 640px) and (max-width: 1023px) and (max-height: 500px) {
       #labHeader {
         padding-block: .5rem;
@@ -145,43 +116,6 @@
     <section class="lg:col-span-7 xl:col-span-8 flex flex-col gap-3">
       <div id="canvasContainer" class="relative rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl bg-[#808080] flex-1 min-h-[380px] sm:min-h-[480px] flex items-center justify-center">
         <canvas id="illusionCanvas" style="display:block;width:100%;height:100%;"></canvas>
-
-        <!-- Subtle Telemetry Overlay -->
-        <div id="canvasReadouts" class="absolute top-3 left-3 pointer-events-none flex flex-wrap gap-2">
-          <div id="gridTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
-            Whorled (61 Circles)
-          </div>
-          <div id="frameTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
-            Beat 1/8 • 4.0 Hz
-          </div>
-        </div>
-
-        <!-- Bottom Color Swatch Telemetry -->
-        <div class="absolute bottom-3 left-3 right-3 pointer-events-none flex flex-wrap items-center justify-between gap-2">
-          <div id="colorTelemetry" class="px-3 py-1.5 rounded-xl bg-zinc-950/85 border border-white/10 flex items-center gap-3 text-xs font-mono-code">
-            <div class="flex items-center gap-1.5">
-              <span id="fillSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
-              <span class="text-zinc-400">Center:</span>
-              <span id="fillHexLabel" class="text-white font-medium">#24B5B8</span>
-            </div>
-            <span class="text-zinc-600">|</span>
-            <div class="flex items-center gap-1.5">
-              <span id="edgeSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
-              <span class="text-zinc-400">Lead Rim:</span>
-              <span id="edgeHexLabel" class="text-amber-300 font-medium">#222222</span>
-            </div>
-            <span class="text-zinc-600">|</span>
-            <div class="flex items-center gap-1.5">
-              <span id="surroundSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
-              <span class="text-zinc-400">Surround:</span>
-              <span id="surroundHexLabel" class="text-sky-300 font-medium">#808080</span>
-            </div>
-          </div>
-
-          <div class="px-3 py-1.5 rounded-xl bg-zinc-950/80 border border-white/10 text-[11px] text-zinc-300 hidden sm:block">
-            Tip: Fixate on the central anchor circle
-          </div>
-        </div>
       </div>
 
       <div id="mobileMotionSlot" hidden></div>
@@ -190,6 +124,38 @@
       <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-3 flex flex-wrap items-center justify-between gap-3">
         <div id="stripTitle" class="text-xs text-zinc-400 font-medium">8-Step 4-Hue Quadrature Loop:</div>
         <div id="paletteStrip" class="flex items-center gap-2 flex-wrap"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="canvasReadouts" class="flex flex-wrap gap-2">
+          <div id="gridTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
+            Whorled (61 Circles)
+          </div>
+          <div id="frameTelemetry" class="px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-mono-code text-zinc-200">
+            Beat 1/8 • 4.0 Hz
+          </div>
+        </div>
+        <div id="colorTelemetry" class="px-3 py-1.5 rounded-xl bg-zinc-950/85 border border-white/10 flex flex-wrap items-center gap-3 text-xs font-mono-code">
+          <div class="flex items-center gap-1.5">
+            <span id="fillSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
+            <span class="text-zinc-400">Center:</span>
+            <span id="fillHexLabel" class="text-white font-medium">#24B5B8</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="edgeSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
+            <span class="text-zinc-400">Lead Rim:</span>
+            <span id="edgeHexLabel" class="text-amber-300 font-medium">#222222</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="surroundSwatch" class="w-3.5 h-3.5 rounded-sm border border-white/30 inline-block"></span>
+            <span class="text-zinc-400">Surround:</span>
+            <span id="surroundHexLabel" class="text-sky-300 font-medium">#808080</span>
+          </div>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-zinc-950/80 border border-white/10 text-[11px] text-zinc-300 hidden sm:block">
+          Tip: Fixate on the central anchor circle
+        </div>
       </div>
     </section>
 
@@ -267,9 +233,6 @@
               </button>
               <button type="button" data-motion="left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
                 <span aria-hidden="true">←</span>
-              </button>
-              <button type="button" data-motion="none" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">✕</span>
               </button>
               <button type="button" data-motion="right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
                 <span aria-hidden="true">→</span>
@@ -520,7 +483,6 @@
         'ccw': 'cw',
         'outward': 'inward',
         'inward': 'outward',
-        'none': 'none',
         'grow': 'shrink',
         'shrink': 'grow',
         'stretch-v': 'stretch-h',
@@ -546,7 +508,6 @@
         'ccw': 'Counter-Clockwise (↺)',
         'inward': 'Radially inward',
         'outward': 'Radially outward',
-        'none': 'None (Control)',
         'left': 'Left (←)',
         'right': 'Right (→)',
         'top': 'Up (↑)',
@@ -701,14 +662,20 @@
         );
       }
 
+      function usesReversedRimPhase() {
+        return !['grow', 'shrink', 'alt-cols', 'alt-rows'].includes(state.motion);
+      }
+
       function evalUnifiedQuadrature() {
         const theta = state.phaseTheta;
         const amp = 127 * state.contrast;
         const surroundHex = grayValToHex(128 + amp * state.surroundDepth * Math.sin(theta));
+        const reverseRim = usesReversedRimPhase();
 
         if (state.paletteMode === 'achromatic') {
-          const leadLum = 128 + amp * Math.cos(theta);
-          const trailLum = 128 - amp * Math.cos(theta);
+          const rimDelta = (reverseRim ? -1 : 1) * amp * Math.cos(theta);
+          const leadLum = 128 + rimDelta;
+          const trailLum = 128 - rimDelta;
           const centerLum = 128 - amp * state.centerDepth * Math.sin(theta);
 
           return {
@@ -773,12 +740,13 @@
         return {
           surroundHex,
           fillHex,
-          leadHex,
-          trailHex
+          leadHex: reverseRim ? trailHex : leadHex,
+          trailHex: reverseRim ? leadHex : trailHex
         };
       }
 
       function getStripItems() {
+        const reverseRim = usesReversedRimPhase();
         if (state.paletteMode === 'achromatic') {
           const amp = 127 * state.contrast;
           return [0, 1, 2, 3].map((b) => {
@@ -786,7 +754,7 @@
             return {
               label: `B${b + 1} (${b * 90}°)`,
               fillHex: grayValToHex(128 - amp * state.centerDepth * Math.sin(th)),
-              leadHex: grayValToHex(128 + amp * Math.cos(th)),
+              leadHex: grayValToHex(128 + (reverseRim ? -1 : 1) * amp * Math.cos(th)),
               surroundHex: grayValToHex(128 + amp * state.surroundDepth * Math.sin(th))
             };
           });
@@ -797,29 +765,30 @@
         for (let i = 0; i < hues.length; i += 2) {
           const hueA = hues[i];
           const hueB = hues[(i + 1) % hues.length];
+          const nextHueA = hues[(i + 2) % hues.length];
           items.push(
             {
               label: `S${items.length + 1}: ${hueA.name}`,
               fillHex: softenHex(hueA.hex, state.contrast, false),
-              leadHex: softenHex('#222222', state.contrast, false),
+              leadHex: softenHex(reverseRim ? '#E6E6E6' : '#222222', state.contrast, false),
               surroundHex: '#808080'
             },
             {
               label: `S${items.length + 1}: Slate`,
               fillHex: softenHex('#333B42', state.contrast, true),
-              leadHex: softenHex(hueA.hex, state.contrast, false),
+              leadHex: softenHex((reverseRim ? hueB : hueA).hex, state.contrast, false),
               surroundHex: '#808080'
             },
             {
               label: `S${items.length + 1}: ${hueB.name}`,
               fillHex: softenHex(hueB.hex, state.contrast, false),
-              leadHex: softenHex('#E6E6E6', state.contrast, false),
+              leadHex: softenHex(reverseRim ? '#222222' : '#E6E6E6', state.contrast, false),
               surroundHex: '#808080'
             },
             {
               label: `S${items.length + 1}: Mist`,
               fillHex: softenHex('#D6D9DC', state.contrast, true),
-              leadHex: softenHex(hueB.hex, state.contrast, false),
+              leadHex: softenHex((reverseRim ? nextHueA : hueB).hex, state.contrast, false),
               surroundHex: '#808080'
             }
           );
@@ -830,7 +799,7 @@
       function buildPaletteStrip(forceRebuild) {
         const items = getStripItems();
         const activeIdx = Math.floor(((state.phaseTheta / (Math.PI * 2)) * 4) + 1e-6) % items.length;
-        const stripKey = `${state.paletteMode}|${state.contrast}|${Math.round(state.centerDepth * 100)}|${Math.round(state.surroundDepth * 100)}`;
+        const stripKey = `${state.paletteMode}|${state.contrast}|${Math.round(state.centerDepth * 100)}|${Math.round(state.surroundDepth * 100)}|${usesReversedRimPhase()}`;
 
         if (forceRebuild || stripKey !== state.cachedStripKey || state.cachedStripPills.length !== items.length) {
           paletteStrip.innerHTML = '';
@@ -955,8 +924,8 @@
         canvasContainer.style.backgroundColor = state.surroundWidthPct === 100 ? q.surroundHex : '#808080';
         fillSwatch.style.backgroundColor = q.fillHex;
         fillHexLabel.textContent = q.fillHex;
-        edgeSwatch.style.backgroundColor = (state.motion === 'none') ? q.fillHex : q.leadHex;
-        edgeHexLabel.textContent = (state.motion === 'none') ? 'NONE' : q.leadHex;
+        edgeSwatch.style.backgroundColor = q.leadHex;
+        edgeHexLabel.textContent = q.leadHex;
         surroundSwatch.style.backgroundColor = q.surroundHex;
         surroundHexLabel.textContent = q.surroundHex;
 
@@ -996,7 +965,7 @@
       }
 
       function drawEdgeStrips(side, x, y, w, h, t, color) {
-        if (!side || side === 'none' || !color) return;
+        if (!side || !color) return;
         ctx.fillStyle = color;
 
         if (side === 'grow' || side === 'shrink') {
@@ -1203,112 +1172,110 @@
         }
         ctx.fill();
 
-        if (motion !== 'none') {
-          ctx.lineCap = 'butt';
-          if (motion === 'grow' || motion === 'shrink') {
-            ctx.strokeStyle = motion === 'grow' ? q.trailHex : q.leadHex;
-            for (const node of nodes) {
-              ctx.lineWidth = node.rimThickness;
-              ctx.beginPath();
-              ctx.arc(node.cx, node.cy, node.arcRadius, 0, Math.PI * 2);
-              ctx.stroke();
-            }
-          } else if (motion === 'stretch-v' || motion === 'stretch-h') {
-            // Central anchor circle gets local vertical/horizontal stretch arcs
-            const cNode = nodes[0];
-            if (cNode) {
-              const hColor = motion === 'stretch-v' ? q.leadHex : q.trailHex;
-              const vColor = motion === 'stretch-v' ? q.trailHex : q.leadHex;
-
-              ctx.strokeStyle = hColor;
-              ctx.lineWidth = cNode.rimThickness;
-              ctx.beginPath();
-              ctx.moveTo(cNode.cx + Math.cos(-cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(-cNode.quarterSpan) * cNode.arcRadius);
-              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, -cNode.quarterSpan, cNode.quarterSpan);
-              ctx.moveTo(cNode.cx + Math.cos(Math.PI - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(Math.PI - cNode.quarterSpan) * cNode.arcRadius);
-              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, Math.PI - cNode.quarterSpan, Math.PI + cNode.quarterSpan);
-              ctx.stroke();
-
-              ctx.strokeStyle = vColor;
-              ctx.beginPath();
-              ctx.moveTo(cNode.cx + Math.cos(-Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(-Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius);
-              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, -Math.PI / 2 - cNode.quarterSpan, -Math.PI / 2 + cNode.quarterSpan);
-              ctx.moveTo(cNode.cx + Math.cos(Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius);
-              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, Math.PI / 2 - cNode.quarterSpan, Math.PI / 2 + cNode.quarterSpan);
-              ctx.stroke();
-            }
-
-            // Outer spiral circles follow the global hyperbolic stretch velocity field
-            ctx.strokeStyle = q.trailHex;
-            ctx.lineWidth = nodes[1] ? nodes[1].rimThickness : 1;
+        ctx.lineCap = 'butt';
+        if (motion === 'grow' || motion === 'shrink') {
+          ctx.strokeStyle = motion === 'grow' ? q.trailHex : q.leadHex;
+          for (const node of nodes) {
+            ctx.lineWidth = node.rimThickness;
             ctx.beginPath();
-            for (let i = 1; i < len; i++) {
-              const n = nodes[i];
-              ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
-              ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
-            }
-            ctx.stroke();
-
-            ctx.strokeStyle = q.leadHex;
-            ctx.beginPath();
-            for (let i = 1; i < len; i++) {
-              const n = nodes[i];
-              ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
-              ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
-            }
-            ctx.stroke();
-          } else if (motion === 'inward' || motion === 'outward') {
-            // For radial inward/outward, the central circle gets a full concentric ring rim
-            const cNode = nodes[0];
-            if (cNode) {
-              ctx.strokeStyle = motion === 'outward' ? q.leadHex : q.trailHex;
-              ctx.lineWidth = cNode.rimThickness;
-              ctx.beginPath();
-              ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, 0, Math.PI * 2);
-              ctx.stroke();
-            }
-
-            ctx.strokeStyle = q.trailHex;
-            ctx.lineWidth = nodes[1] ? nodes[1].rimThickness : 1;
-            ctx.beginPath();
-            for (let i = 1; i < len; i++) {
-              const n = nodes[i];
-              ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
-              ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
-            }
-            ctx.stroke();
-
-            ctx.strokeStyle = q.leadHex;
-            ctx.beginPath();
-            for (let i = 1; i < len; i++) {
-              const n = nodes[i];
-              ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
-              ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
-            }
-            ctx.stroke();
-          } else {
-            // 2. Batched pass for trailing arcs (skip center on rotary cw/ccw so center stays symmetric)
-            const startIdx = (motion === 'cw' || motion === 'ccw') ? 1 : 0;
-            ctx.strokeStyle = q.trailHex;
-            ctx.lineWidth = nodes[0] ? nodes[0].rimThickness : 1;
-            ctx.beginPath();
-            for (let i = startIdx; i < len; i++) {
-              const n = nodes[i];
-              ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
-              ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
-            }
-            ctx.stroke();
-
-            // 3. Batched pass for leading arcs
-            ctx.strokeStyle = q.leadHex;
-            ctx.beginPath();
-            for (let i = startIdx; i < len; i++) {
-              const n = nodes[i];
-              ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
-              ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
-            }
+            ctx.arc(node.cx, node.cy, node.arcRadius, 0, Math.PI * 2);
             ctx.stroke();
           }
+        } else if (motion === 'stretch-v' || motion === 'stretch-h') {
+          // Central anchor circle gets local vertical/horizontal stretch arcs
+          const cNode = nodes[0];
+          if (cNode) {
+            const hColor = motion === 'stretch-v' ? q.leadHex : q.trailHex;
+            const vColor = motion === 'stretch-v' ? q.trailHex : q.leadHex;
+
+            ctx.strokeStyle = hColor;
+            ctx.lineWidth = cNode.rimThickness;
+            ctx.beginPath();
+            ctx.moveTo(cNode.cx + Math.cos(-cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(-cNode.quarterSpan) * cNode.arcRadius);
+            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, -cNode.quarterSpan, cNode.quarterSpan);
+            ctx.moveTo(cNode.cx + Math.cos(Math.PI - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(Math.PI - cNode.quarterSpan) * cNode.arcRadius);
+            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, Math.PI - cNode.quarterSpan, Math.PI + cNode.quarterSpan);
+            ctx.stroke();
+
+            ctx.strokeStyle = vColor;
+            ctx.beginPath();
+            ctx.moveTo(cNode.cx + Math.cos(-Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(-Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius);
+            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, -Math.PI / 2 - cNode.quarterSpan, -Math.PI / 2 + cNode.quarterSpan);
+            ctx.moveTo(cNode.cx + Math.cos(Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius);
+            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, Math.PI / 2 - cNode.quarterSpan, Math.PI / 2 + cNode.quarterSpan);
+            ctx.stroke();
+          }
+
+          // Outer spiral circles follow the global hyperbolic stretch velocity field
+          ctx.strokeStyle = q.trailHex;
+          ctx.lineWidth = nodes[1] ? nodes[1].rimThickness : 1;
+          ctx.beginPath();
+          for (let i = 1; i < len; i++) {
+            const n = nodes[i];
+            ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
+            ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = q.leadHex;
+          ctx.beginPath();
+          for (let i = 1; i < len; i++) {
+            const n = nodes[i];
+            ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
+            ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
+          }
+          ctx.stroke();
+        } else if (motion === 'inward' || motion === 'outward') {
+          // For radial inward/outward, the central circle gets a full concentric ring rim
+          const cNode = nodes[0];
+          if (cNode) {
+            ctx.strokeStyle = motion === 'outward' ? q.leadHex : q.trailHex;
+            ctx.lineWidth = cNode.rimThickness;
+            ctx.beginPath();
+            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          ctx.strokeStyle = q.trailHex;
+          ctx.lineWidth = nodes[1] ? nodes[1].rimThickness : 1;
+          ctx.beginPath();
+          for (let i = 1; i < len; i++) {
+            const n = nodes[i];
+            ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
+            ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = q.leadHex;
+          ctx.beginPath();
+          for (let i = 1; i < len; i++) {
+            const n = nodes[i];
+            ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
+            ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
+          }
+          ctx.stroke();
+        } else {
+          // 2. Batched pass for trailing arcs (skip center on rotary cw/ccw so center stays symmetric)
+          const startIdx = (motion === 'cw' || motion === 'ccw') ? 1 : 0;
+          ctx.strokeStyle = q.trailHex;
+          ctx.lineWidth = nodes[0] ? nodes[0].rimThickness : 1;
+          ctx.beginPath();
+          for (let i = startIdx; i < len; i++) {
+            const n = nodes[i];
+            ctx.moveTo(n.cx + Math.cos(n.trailStart) * n.arcRadius, n.cy + Math.sin(n.trailStart) * n.arcRadius);
+            ctx.arc(n.cx, n.cy, n.arcRadius, n.trailStart, n.trailEnd);
+          }
+          ctx.stroke();
+
+          // 3. Batched pass for leading arcs
+          ctx.strokeStyle = q.leadHex;
+          ctx.beginPath();
+          for (let i = startIdx; i < len; i++) {
+            const n = nodes[i];
+            ctx.moveTo(n.cx + Math.cos(n.leadStart) * n.arcRadius, n.cy + Math.sin(n.leadStart) * n.arcRadius);
+            ctx.arc(n.cx, n.cy, n.arcRadius, n.leadStart, n.leadEnd);
+          }
+          ctx.stroke();
         }
         return nodes[0].r;
       }
@@ -1365,8 +1332,6 @@
 
             ctx.fillStyle = q.fillHex;
             ctx.fillRect(x, y, w, h);
-
-            if (baseSide === 'none') continue;
 
             let tileSide = baseSide;
             if (['cw', 'ccw', 'inward', 'outward'].includes(baseSide)) {
