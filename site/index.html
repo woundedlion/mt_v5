@@ -31,9 +31,9 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
       grid-template-areas:
         "cw pad pad pad ccw"
-        "grow pad pad pad shrink"
-        "alt-cols pad pad pad alt-rows"
-        ". stretch-v outward stretch-h .";
+        "vertical-outward pad pad pad vertical-inward"
+        "horizontal-outward pad pad pad horizontal-inward"
+        "alt-cols stretch-v outward stretch-h alt-rows";
       grid-auto-rows: minmax(44px, auto);
       gap: .25rem;
     }
@@ -47,8 +47,10 @@
     #ringMotionControls > [data-motion="cw"] { grid-area: cw; }
     #ringMotionControls > [data-motion="ccw"] { grid-area: ccw; }
     #ringMotionControls > [data-motion="outward"] { grid-area: outward; }
-    #ringMotionControls > [data-motion="grow"] { grid-area: grow; }
-    #ringMotionControls > [data-motion="shrink"] { grid-area: shrink; }
+    #ringMotionControls > [data-motion="vertical-outward"] { grid-area: vertical-outward; }
+    #ringMotionControls > [data-motion="vertical-inward"] { grid-area: vertical-inward; }
+    #ringMotionControls > [data-motion="horizontal-outward"] { grid-area: horizontal-outward; }
+    #ringMotionControls > [data-motion="horizontal-inward"] { grid-area: horizontal-inward; }
     #ringMotionControls > [data-motion="alt-cols"] { grid-area: alt-cols; }
     #ringMotionControls > [data-motion="alt-rows"] { grid-area: alt-rows; }
     #ringMotionControls > [data-motion="stretch-v"] { grid-area: stretch-v; }
@@ -100,9 +102,9 @@
       #mobileMotionSlot #ringMotionControls {
         grid-template-columns: repeat(7, minmax(0, 1fr));
         grid-template-areas:
-          ". cw pad pad pad ccw ."
-          "grow outward pad pad pad . shrink"
-          "alt-cols stretch-v pad pad pad stretch-h alt-rows";
+          "cw vertical-outward pad pad pad vertical-inward ccw"
+          "alt-cols horizontal-outward pad pad pad horizontal-inward alt-rows"
+          ". stretch-v pad pad pad stretch-h outward";
       }
     }
   </style>
@@ -236,14 +238,24 @@
             <button type="button" data-motion="outward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
               <span aria-hidden="true">☼</span>
             </button>
-            <button type="button" data-motion="grow" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+            <button type="button" data-motion="vertical-outward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 9 4 4 M4 9V4h5 M15 9l5-5 M15 4h5v5 M9 15l-5 5 M4 15v5h5 M15 15l5 5 M15 20h5v-5"/>
+                <path d="M12 9V3 M9 6l3-3 3 3 M12 15v6 M9 18l3 3 3-3"/>
               </svg>
             </button>
-            <button type="button" data-motion="shrink" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+            <button type="button" data-motion="vertical-inward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 4l5 5 M4 9h5V4 M20 4l-5 5 M15 4v5h5 M4 20l5-5 M4 15h5v5 M20 20l-5-5 M15 20v-5h5"/>
+                <path d="M12 3v6 M9 6l3 3 3-3 M12 21v-6 M9 18l3-3 3 3"/>
+              </svg>
+            </button>
+            <button type="button" data-motion="horizontal-outward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12H3 M6 9l-3 3 3 3 M15 12h6 M18 9l3 3-3 3"/>
+              </svg>
+            </button>
+            <button type="button" data-motion="horizontal-inward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12h6 M6 9l3 3-3 3 M21 12h-6 M18 9l-3 3 3 3"/>
               </svg>
             </button>
             <button type="button" data-motion="alt-cols" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
@@ -253,10 +265,14 @@
               <span aria-hidden="true">⇅</span>
             </button>
             <button type="button" data-motion="stretch-v" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-              <span aria-hidden="true">⇕</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 9V3 M9 6l3-3 3 3 M12 15v6 M9 18l3 3 3-3 M3 12h6 M6 9l3 3-3 3 M21 12h-6 M18 9l-3 3 3 3"/>
+              </svg>
             </button>
             <button type="button" data-motion="stretch-h" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-              <span aria-hidden="true">⇔</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v6 M9 6l3 3 3-3 M12 21v-6 M9 18l3-3 3 3 M9 12H3 M6 9l-3 3 3 3 M15 12h6 M18 9l3 3-3 3"/>
+              </svg>
             </button>
           </div>
 
@@ -524,8 +540,10 @@
         'ccw': 'cw',
         'outward': 'inward',
         'inward': 'outward',
-        'grow': 'shrink',
-        'shrink': 'grow',
+        'vertical-inward': 'vertical-outward',
+        'vertical-outward': 'vertical-inward',
+        'horizontal-inward': 'horizontal-outward',
+        'horizontal-outward': 'horizontal-inward',
         'stretch-v': 'stretch-h',
         'stretch-h': 'stretch-v',
         'alt-cols': 'alt-cols',
@@ -540,9 +558,18 @@
         'bottom-right': 'top-left'
       };
 
+      const AXIS_RIM_SIDES = {
+        'vertical-inward': 'top',
+        'vertical-outward': 'top',
+        'horizontal-inward': 'left',
+        'horizontal-outward': 'left'
+      };
+
       const MOTION_LABELS = {
-        'grow': 'Grow individual shapes',
-        'shrink': 'Shrink individual shapes',
+        'vertical-inward': 'Vertical inward',
+        'vertical-outward': 'Vertical outward',
+        'horizontal-inward': 'Horizontal inward',
+        'horizontal-outward': 'Horizontal outward',
         'alt-cols': 'Alternating columns',
         'alt-rows': 'Alternating rows',
         'cw': 'Clockwise (↻)',
@@ -558,7 +585,7 @@
         'bottom-left': 'Bottom-Left (↙)',
         'bottom-right': 'Bottom-Right (↘)',
         'stretch-v': 'Tall (↔↓ ↕↑)',
-        'stretch-h': 'Wide (↔↑ ↕↓)'
+        'stretch-h': 'Short (↔↑ ↕↓)'
       };
 
       const state = {
@@ -711,7 +738,7 @@
       }
 
       function usesReversedRimPhase() {
-        return !['grow', 'shrink', 'alt-cols', 'alt-rows'].includes(state.motion);
+        return !AXIS_RIM_SIDES[state.motion] && state.motion !== 'alt-cols' && state.motion !== 'alt-rows';
       }
 
       function evalUnifiedQuadrature() {
@@ -1016,18 +1043,15 @@
         if (!side || !color) return;
         ctx.fillStyle = color;
 
-        if (side === 'grow' || side === 'shrink') {
-          ctx.fillRect(x, y, w, t);
-          ctx.fillRect(x, y + h - t, w, t);
-          ctx.fillRect(x, y, t, h);
-          ctx.fillRect(x + w - t, y, t, h);
-          return;
-        }
-
         if (side.includes('top')) ctx.fillRect(x, y, w, t);
         if (side.includes('bottom')) ctx.fillRect(x, y + h - t, w, t);
         if (side.includes('left')) ctx.fillRect(x, y, t, h);
         if (side.includes('right')) ctx.fillRect(x + w - t, y, t, h);
+      }
+
+      function drawOppositeEdgeStrips(side, x, y, w, h, t, color) {
+        drawEdgeStrips(side, x, y, w, h, t, color);
+        drawEdgeStrips(OPPOSITE_EDGES[side], x, y, w, h, t, color);
       }
 
       function taperedRadius(u, centerRadius, minRadius) {
@@ -1199,6 +1223,18 @@
         return nodes;
       }
 
+      function drawCircleAxis(node, angle, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = node.rimThickness;
+        ctx.beginPath();
+        for (const oppositeAngle of [angle, angle + Math.PI]) {
+          const start = oppositeAngle - node.quarterSpan;
+          ctx.moveTo(node.cx + Math.cos(start) * node.arcRadius, node.cy + Math.sin(start) * node.arcRadius);
+          ctx.arc(node.cx, node.cy, node.arcRadius, start, oppositeAngle + node.quarterSpan);
+        }
+        ctx.stroke();
+      }
+
       function drawConcentricCircleField(centerX, centerY, maxRadius) {
         const q = evalUnifiedQuadrature();
         const motion = state.motion;
@@ -1225,13 +1261,12 @@
         ctx.fill();
 
         ctx.lineCap = 'butt';
-        if (motion === 'grow' || motion === 'shrink') {
-          ctx.strokeStyle = motion === 'grow' ? q.trailHex : q.leadHex;
+        const axisSide = AXIS_RIM_SIDES[motion];
+        if (axisSide) {
+          const angle = axisSide === 'top' ? -Math.PI / 2 : 0;
+          const color = motion.endsWith('-inward') ? q.leadHex : q.trailHex;
           for (const node of nodes) {
-            ctx.lineWidth = node.rimThickness;
-            ctx.beginPath();
-            ctx.arc(node.cx, node.cy, node.arcRadius, 0, Math.PI * 2);
-            ctx.stroke();
+            drawCircleAxis(node, angle, color);
           }
         } else if (motion === 'stretch-v' || motion === 'stretch-h') {
           // Central anchor circle gets local vertical/horizontal stretch arcs
@@ -1240,22 +1275,8 @@
             const hColor = motion === 'stretch-v' ? q.leadHex : q.trailHex;
             const vColor = motion === 'stretch-v' ? q.trailHex : q.leadHex;
 
-            ctx.strokeStyle = hColor;
-            ctx.lineWidth = cNode.rimThickness;
-            ctx.beginPath();
-            ctx.moveTo(cNode.cx + Math.cos(-cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(-cNode.quarterSpan) * cNode.arcRadius);
-            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, -cNode.quarterSpan, cNode.quarterSpan);
-            ctx.moveTo(cNode.cx + Math.cos(Math.PI - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(Math.PI - cNode.quarterSpan) * cNode.arcRadius);
-            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, Math.PI - cNode.quarterSpan, Math.PI + cNode.quarterSpan);
-            ctx.stroke();
-
-            ctx.strokeStyle = vColor;
-            ctx.beginPath();
-            ctx.moveTo(cNode.cx + Math.cos(-Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(-Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius);
-            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, -Math.PI / 2 - cNode.quarterSpan, -Math.PI / 2 + cNode.quarterSpan);
-            ctx.moveTo(cNode.cx + Math.cos(Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius, cNode.cy + Math.sin(Math.PI / 2 - cNode.quarterSpan) * cNode.arcRadius);
-            ctx.arc(cNode.cx, cNode.cy, cNode.arcRadius, Math.PI / 2 - cNode.quarterSpan, Math.PI / 2 + cNode.quarterSpan);
-            ctx.stroke();
+            drawCircleAxis(cNode, 0, hColor);
+            drawCircleAxis(cNode, -Math.PI / 2, vColor);
           }
 
           // Outer spiral circles follow the global hyperbolic stretch velocity field
@@ -1399,20 +1420,15 @@
               if (mirrorBothAxes) tileSide = OPPOSITE_EDGES[tileSide];
             }
 
-            if (tileSide === 'shrink') {
-              drawEdgeStrips('shrink', x, y, w, h, t, q.leadHex);
-            } else if (tileSide === 'grow') {
-              drawEdgeStrips('grow', x, y, w, h, t, q.trailHex);
-            } else if (tileSide === 'stretch-v') {
-              drawEdgeStrips('left', x, y, w, h, t, q.leadHex);
-              drawEdgeStrips('right', x, y, w, h, t, q.leadHex);
-              drawEdgeStrips('top', x, y, w, h, t, q.trailHex);
-              drawEdgeStrips('bottom', x, y, w, h, t, q.trailHex);
-            } else if (tileSide === 'stretch-h') {
-              drawEdgeStrips('left', x, y, w, h, t, q.trailHex);
-              drawEdgeStrips('right', x, y, w, h, t, q.trailHex);
-              drawEdgeStrips('top', x, y, w, h, t, q.leadHex);
-              drawEdgeStrips('bottom', x, y, w, h, t, q.leadHex);
+            const axisSide = AXIS_RIM_SIDES[tileSide];
+            if (axisSide) {
+              const color = tileSide.endsWith('-inward') ? q.leadHex : q.trailHex;
+              drawOppositeEdgeStrips(axisSide, x, y, w, h, t, color);
+            } else if (tileSide === 'stretch-v' || tileSide === 'stretch-h') {
+              const horizontalColor = tileSide === 'stretch-v' ? q.leadHex : q.trailHex;
+              const verticalColor = tileSide === 'stretch-v' ? q.trailHex : q.leadHex;
+              drawOppositeEdgeStrips('left', x, y, w, h, t, horizontalColor);
+              drawOppositeEdgeStrips('top', x, y, w, h, t, verticalColor);
             } else {
               const oppositeSide = OPPOSITE_EDGES[tileSide] || null;
               if (oppositeSide) {
