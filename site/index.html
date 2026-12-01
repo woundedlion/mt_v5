@@ -188,118 +188,116 @@
     <!-- Right/Bottom: Control Panel -->
     <aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-4">
 
-      <!-- 1. Geometry & Motion Placement Selector -->
-      <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4 flex flex-col gap-3">
-        <div class="flex flex-col gap-1.5">
-          <label for="geometryMode" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Stimulus Geometry</label>
-          <select id="geometryMode" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-sky-500">
-            <optgroup label="Phyllotaxis">
-              <option value="spiral">Spiral</option>
-              <option value="multijugate">Multijugate spiral</option>
-              <option value="distichous">Distichous (two ranks)</option>
-              <option value="whorled" selected>Whorled</option>
-              <option value="decussate">Decussate (opposite pairs)</option>
-            </optgroup>
-            <option value="checkerboard">Checkerboard Squares (Dual Mirrored)</option>
-          </select>
-        </div>
-
-        <label id="whorlControl" class="text-xs text-zinc-300">Circles per whorl
-          <input id="whorlSize" type="number" min="2" max="128" step="1" value="5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
-        </label>
-        <label id="whorlTurnControl" class="text-xs text-zinc-300">Whorl rotation
-          <select id="whorlTurn" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
-            <option value="spiral">Spiral</option>
-            <option value="alternating">Alternating half-step</option>
-          </select>
-        </label>
-        <label id="turnControl" hidden class="text-xs text-zinc-300">Spiral turn
-          <select id="turnPreset" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
-            <option value="golden">Golden angle</option>
-            <option value="lucas">Lucas angle</option>
-            <option value="third">? turn</option>
-            <option value="two-fifths">? turn</option>
-            <option value="three-eighths">? turn</option>
-            <option value="custom">Custom angle per step</option>
-          </select>
-        </label>
-        <label id="angleControl" hidden class="text-xs text-zinc-300">Rotation per step (degrees)
-          <input id="turnDegrees" type="number" min="-360" max="360" step="any" value="27.5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
-        </label>
-        <div id="desktopMotionSlot" class="flex flex-col gap-3">
-          <div class="h-px bg-zinc-800 my-0.5"></div>
-          <div id="motionPanel" class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <label id="edgeSectionTitle" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">1. Spiral Apparent Motion</label>
-              <span id="activeEdgeLabel" class="text-xs font-mono-code text-sky-400 font-semibold">Clockwise (↻)</span>
-            </div>
-            <p id="edgeSectionSubtitle" class="text-[11px] text-zinc-500 -mt-1">Anchored by a central circle with area-matched cosine-bell arm tapering.</p>
-
-            <div id="ringMotionControls" role="group" aria-labelledby="edgeSectionTitle">
-              <div id="motionDirectionPad" role="group" aria-label="Direction pad">
-                <button type="button" data-motion="top-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">↖</span>
-                </button>
-                <button type="button" data-motion="top" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">↑</span>
-                </button>
-                <button type="button" data-motion="top-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">↗</span>
-                </button>
-                <button type="button" data-motion="left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">←</span>
-                </button>
-                <button type="button" data-motion="inward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">◎</span>
-                </button>
-                <button type="button" data-motion="right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">→</span>
-                </button>
-                <button type="button" data-motion="bottom-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">↙</span>
-                </button>
-                <button type="button" data-motion="bottom" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">↓</span>
-                </button>
-                <button type="button" data-motion="bottom-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                  <span aria-hidden="true">↘</span>
-                </button>
-              </div>
-              <button type="button" data-motion="cw" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition edge-btn-active">
-                <span aria-hidden="true">↻</span>
-              </button>
-              <button type="button" data-motion="ccw" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">↺</span>
-              </button>
-              <button type="button" data-motion="outward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">☼</span>
-              </button>
-              <button type="button" data-motion="grow" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9 9 4 4 M4 9V4h5 M15 9l5-5 M15 4h5v5 M9 15l-5 5 M4 15v5h5 M15 15l5 5 M15 20h5v-5"/>
-                </svg>
-              </button>
-              <button type="button" data-motion="shrink" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 4l5 5 M4 9h5V4 M20 4l-5 5 M15 4v5h5 M4 20l5-5 M4 15h5v5 M20 20l-5-5 M15 20v-5h5"/>
-                </svg>
-              </button>
-              <button type="button" data-motion="alt-cols" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">⇄</span>
-              </button>
-              <button type="button" data-motion="alt-rows" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">⇅</span>
-              </button>
-              <button type="button" data-motion="stretch-v" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">⇕</span>
-              </button>
-              <button type="button" data-motion="stretch-h" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
-                <span aria-hidden="true">⇔</span>
-              </button>
-            </div>
+      <!-- 1. Motion & Geometry Controls -->
+      <div id="desktopMotionSlot" class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4">
+        <div id="motionPanel" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <label id="edgeSectionTitle" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">1. Spiral Apparent Motion</label>
+            <span id="activeEdgeLabel" class="text-xs font-mono-code text-sky-400 font-semibold">Clockwise (↻)</span>
           </div>
-        </div>
+          <p id="edgeSectionSubtitle" class="text-[11px] text-zinc-500 -mt-1">Anchored by a central circle with area-matched cosine-bell arm tapering.</p>
 
+          <div id="ringMotionControls" role="group" aria-labelledby="edgeSectionTitle">
+            <div id="motionDirectionPad" role="group" aria-label="Direction pad">
+              <button type="button" data-motion="top-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↖</span>
+              </button>
+              <button type="button" data-motion="top" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↑</span>
+              </button>
+              <button type="button" data-motion="top-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" data-motion="left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">←</span>
+              </button>
+              <button type="button" data-motion="inward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">◎</span>
+              </button>
+              <button type="button" data-motion="right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" data-motion="bottom-left" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↙</span>
+              </button>
+              <button type="button" data-motion="bottom" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↓</span>
+              </button>
+              <button type="button" data-motion="bottom-right" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+                <span aria-hidden="true">↘</span>
+              </button>
+            </div>
+            <button type="button" data-motion="cw" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition edge-btn-active">
+              <span aria-hidden="true">↻</span>
+            </button>
+            <button type="button" data-motion="ccw" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <span aria-hidden="true">↺</span>
+            </button>
+            <button type="button" data-motion="outward" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <span aria-hidden="true">☼</span>
+            </button>
+            <button type="button" data-motion="grow" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 9 4 4 M4 9V4h5 M15 9l5-5 M15 4h5v5 M9 15l-5 5 M4 15v5h5 M15 15l5 5 M15 20h5v-5"/>
+              </svg>
+            </button>
+            <button type="button" data-motion="shrink" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l5 5 M4 9h5V4 M20 4l-5 5 M15 4v5h5 M4 20l5-5 M4 15h5v5 M20 20l-5-5 M15 20v-5h5"/>
+              </svg>
+            </button>
+            <button type="button" data-motion="alt-cols" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <span aria-hidden="true">⇄</span>
+            </button>
+            <button type="button" data-motion="alt-rows" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <span aria-hidden="true">⇅</span>
+            </button>
+            <button type="button" data-motion="stretch-v" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <span aria-hidden="true">⇕</span>
+            </button>
+            <button type="button" data-motion="stretch-h" class="motion-btn rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-300 transition">
+              <span aria-hidden="true">⇔</span>
+            </button>
+          </div>
+
+          <div class="h-px bg-zinc-800 my-0.5"></div>
+          <div class="flex flex-col gap-1.5">
+            <label for="geometryMode" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Stimulus Geometry</label>
+            <select id="geometryMode" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-xs sm:text-sm text-zinc-100 focus:outline-none focus:border-sky-500">
+              <optgroup label="Phyllotaxis">
+                <option value="spiral">Spiral</option>
+                <option value="multijugate">Multijugate spiral</option>
+                <option value="distichous">Distichous (two ranks)</option>
+                <option value="whorled" selected>Whorled</option>
+                <option value="decussate">Decussate (opposite pairs)</option>
+              </optgroup>
+              <option value="checkerboard">Checkerboard Squares (Dual Mirrored)</option>
+            </select>
+          </div>
+
+          <label id="whorlControl" class="text-xs text-zinc-300">Circles per whorl
+            <input id="whorlSize" type="number" min="2" max="128" step="1" value="5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+          </label>
+          <label id="whorlTurnControl" class="text-xs text-zinc-300">Whorl rotation
+            <select id="whorlTurn" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+              <option value="spiral">Spiral</option>
+              <option value="alternating">Alternating half-step</option>
+            </select>
+          </label>
+          <label id="turnControl" hidden class="text-xs text-zinc-300">Spiral turn
+            <select id="turnPreset" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+              <option value="golden">Golden angle</option>
+              <option value="lucas">Lucas angle</option>
+              <option value="third">? turn</option>
+              <option value="two-fifths">? turn</option>
+              <option value="three-eighths">? turn</option>
+              <option value="custom">Custom angle per step</option>
+            </select>
+          </label>
+          <label id="angleControl" hidden class="text-xs text-zinc-300">Rotation per step (degrees)
+            <input id="turnDegrees" type="number" min="-360" max="360" step="any" value="27.5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
+          </label>
+        </div>
       </div>
 
       <!-- 2. Unified Quadrature Palette & Modulation Controls -->
