@@ -602,6 +602,7 @@
         turnPreset: 'golden',
         turnDegrees: 27.5,
         ringCount: 60,
+        distichousCount: 20,
         centerDiameter: 161,
         minDiameter: 44,
         taperCurve: 'cosine',
@@ -1091,6 +1092,7 @@
       }
 
       function outerCount() {
+        if (state.geometry === 'distichous') return state.distichousCount;
         const k = groupSize();
         return Math.max(k, Math.floor(state.ringCount / k) * k);
       }
@@ -1151,12 +1153,12 @@
       }
 
       function getSpiralNodes(centerX, centerY, maxRadius) {
-        const key = `${centerX.toFixed(1)}|${centerY.toFixed(1)}|${maxRadius.toFixed(1)}|${state.geometry}|${state.whorlSize}|${state.whorlTurn}|${state.turnPreset}|${state.turnDegrees}|${state.ringCount}|${state.centerDiameter}|${state.minDiameter}|${state.taperCurve}|${state.spacingMode}|${state.spacingPercent}|${state.spacingPixels}|${state.motion}|${state.edgeThickness}`;
-        if (key === state.cachedSpiralKey && state.cachedSpiralNodes.length === outerCount() + 1) {
+        const count = outerCount();
+        const key = `${centerX.toFixed(1)}|${centerY.toFixed(1)}|${maxRadius.toFixed(1)}|${state.geometry}|${state.whorlSize}|${state.whorlTurn}|${state.turnPreset}|${state.turnDegrees}|${count}|${state.centerDiameter}|${state.minDiameter}|${state.taperCurve}|${state.spacingMode}|${state.spacingPercent}|${state.spacingPixels}|${state.motion}|${state.edgeThickness}`;
+        if (key === state.cachedSpiralKey && state.cachedSpiralNodes.length === count + 1) {
           return state.cachedSpiralNodes;
         }
 
-        const count = outerCount();
         const motion = state.motion;
         const axisMotion = AXIS_MOTIONS[motion];
         const halfSpan = Math.PI * 0.46;
@@ -1471,10 +1473,12 @@
           const maxRadius = Math.min(width, height) * 0.46;
           const centerRadius = drawConcentricCircleField(centerX, centerY, maxRadius);
 
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-          ctx.beginPath();
-          ctx.arc(centerX, centerY, Math.min(2.2, centerRadius / 2), 0, Math.PI * 2);
-          ctx.fill();
+          if (state.showPins) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, Math.min(2.2, centerRadius / 2), 0, Math.PI * 2);
+            ctx.fill();
+          }
           drawReferencePins([
             [centerX, centerY],
             [centerX - maxRadius, centerY - maxRadius],
@@ -1676,10 +1680,12 @@
 
       gridSizeSlider.addEventListener('input', (e) => {
         const val = Number(e.target.value);
-        if (state.geometry !== 'checkerboard') {
-          state.ringCount = val;
-        } else {
+        if (state.geometry === 'checkerboard') {
           state.gridCount = val;
+        } else if (state.geometry === 'distichous') {
+          state.distichousCount = val;
+        } else {
+          state.ringCount = val;
         }
         updateUI(false);
         state.needsRender = true;
