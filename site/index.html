@@ -320,6 +320,10 @@
           <label id="angleControl" hidden class="text-xs text-zinc-300">Rotation per step (degrees)
             <input id="turnDegrees" type="number" min="-360" max="360" step="any" value="27.5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
           </label>
+          <label class="text-xs text-zinc-300 flex items-center gap-2" title="Available for axis, Tall, Short, and alternating motions">
+            <input id="rotateAxisToggle" type="checkbox" disabled>
+            Rotate Axis
+          </label>
         </div>
       </div>
 
@@ -567,6 +571,19 @@
         'horizontal-inward': { vertical: false, inward: true },
         'horizontal-outward': { vertical: false, inward: false }
       };
+      const AXIS_REVOLUTION_MS = 12000;
+      const DIRECTIONAL_RIM_HALF_SPAN = Math.PI * 0.46;
+      const DIRECTION_ANGLES = {
+        'right': 0,
+        'bottom-right': Math.PI * 0.25,
+        'bottom': Math.PI * 0.5,
+        'bottom-left': Math.PI * 0.75,
+        'left': Math.PI,
+        'top-left': -Math.PI * 0.75,
+        'top': -Math.PI * 0.5,
+        'top-right': -Math.PI * 0.25
+      };
+      const COMPASS_SIDES = ['right', 'bottom-right', 'bottom', 'bottom-left', 'left', 'top-left', 'top', 'top-right'];
 
       const MOTION_LABELS = {
         'vertical-inward': 'Vertical inward',
@@ -597,6 +614,8 @@
         smoothWave: true,
         geometry: 'whorled',
         motion: 'cw',
+        rotateAxis: false,
+        axisAngle: 0,
         whorlSize: 5,
         whorlTurn: 'spiral',
         turnPreset: 'golden',
@@ -626,7 +645,8 @@
         cachedStripPills: [],
         lastActiveBeatIdx: -1,
         cachedSpiralKey: '',
-        cachedSpiralNodes: []
+        cachedSpiralNodes: [],
+        cachedSpiralBandWidth: 0
       };
 
       const canvasContainer = document.getElementById('canvasContainer');
@@ -649,6 +669,7 @@
       const smoothWaveBtn = document.getElementById('smoothWaveBtn');
       const steppedWaveBtn = document.getElementById('steppedWaveBtn');
       const geometryMode = document.getElementById('geometryMode');
+      const rotateAxisToggle = document.getElementById('rotateAxisToggle');
       const edgeSectionTitle = document.getElementById('edgeSectionTitle');
       const edgeSectionSubtitle = document.getElementById('edgeSectionSubtitle');
       const motionButtons = document.querySelectorAll('.motion-btn');
@@ -925,6 +946,7 @@
       function updateUI(forceStripRebuild) {
         const q = evalUnifiedQuadrature();
         activeEdgeLabel.textContent = MOTION_LABELS[state.motion];
+        rotateAxisToggle.disabled = !canRotateAxis(state.motion);
         const isRing = state.geometry !== 'checkerboard';
         const beatMs = (1000 / (state.cycleHz * 4)).toFixed(1);
         const stripItems = getStripItems();
@@ -1072,6 +1094,61 @@
         return negative ? 'left' : 'right';
       }
 
+      function canRotateAxis(motion) {
+        return Boolean(AXIS_MOTIONS[motion]) || motion === 'stretch-v' || motion === 'stretch-h' ||
+          motion === 'alt-cols' || motion === 'alt-rows';
+      }
+
+      function advanceAxis(dtMs) {
+        if (!state.rotateAxis || !canRotateAxis(state.motion) || dtMs === 0) return;
+
+        const turn = Math.PI * 2;
+        state.axisAngle = (state.axisAngle + turn * dtMs / AXIS_REVOLUTION_MS) % turn;
+        state.needsRender = true;
+      }
+
+      function alternatingRimAngle(motion, x, y, bandWidth) {
+        const band = Math.round((motion === 'alt-cols' ? x : y) / bandWidth);
+        return (band % 2 === 0 ? Math.PI : 0) + (motion === 'alt-rows' ? Math.PI / 2 : 0);
+      }
+
+      function stretchRimAngle(motion, x, y) {
+        return motion === 'stretch-v' ? Math.atan2(y, -x) : Math.atan2(-y, x);
+      }
+
+      function rotatedRimAngle(motion, dx, dy, bandWidth, rotation) {
+        const x = dx * rotation.cos + dy * rotation.sin;
+        const y = -dx * rotation.sin + dy * rotation.cos;
+        const axisMotion = AXIS_MOTIONS[motion];
+        let angle;
+        if (axisMotion) {
+          const side = axisDirection(axisMotion, x, y);
+          if (side === null) return null;
+          angle = DIRECTION_ANGLES[side];
+        } else if (motion === 'alt-cols' || motion === 'alt-rows') {
+          angle = alternatingRimAngle(motion, x, y, bandWidth);
+        } else {
+          if (Math.hypot(x, y) < 1e-9) return null;
+          angle = stretchRimAngle(motion, x, y);
+        }
+        return angle + rotation.angle;
+      }
+
+      function compassSide(angle) {
+        const sector = (Math.round(angle / (Math.PI / 4)) + 8) % 8;
+        return COMPASS_SIDES[sector];
+      }
+
+      function rotatedCheckerBandSide(motion, row, col, size, mirror, rotation) {
+        const offset = (size - 1) / 2;
+        const sign = mirror ? -1 : 1;
+        const x = sign * (col - offset);
+        const y = sign * (row - offset);
+        const angle = alternatingRimAngle(motion, offset + x * rotation.cos + y * rotation.sin,
+          offset - x * rotation.sin + y * rotation.cos, 1);
+        return compassSide(angle + rotation.angle + (mirror ? Math.PI : 0));
+      }
+
       function taperedRadius(u, centerRadius, minRadius) {
         if (u === 1) return minRadius;
         if (state.taperCurve === 'exponential') return centerRadius * (minRadius / centerRadius) ** u;
@@ -1161,21 +1238,11 @@
 
         const motion = state.motion;
         const axisMotion = AXIS_MOTIONS[motion];
-        const halfSpan = Math.PI * 0.46;
+        const halfSpan = DIRECTIONAL_RIM_HALF_SPAN;
         const quarterSpan = Math.PI * 0.24;
 
-        const DIRECTION_ANGLES = {
-          'right': 0,
-          'bottom-right': Math.PI * 0.25,
-          'bottom': Math.PI * 0.5,
-          'bottom-left': Math.PI * 0.75,
-          'left': Math.PI,
-          'top-left': -Math.PI * 0.75,
-          'top': -Math.PI * 0.5,
-          'top-right': -Math.PI * 0.25
-        };
-
         const circles = packedCircles(maxRadius);
+        const bandWidth = 2 * circles[1].radius;
         const relativeSpacing = state.spacingMode === 'radius';
         const radiusMultiplier = relativeSpacing ? 1 / (1 + state.spacingPercent / 200) : 1;
         const lastRadius = circles[count].radius;
@@ -1197,9 +1264,7 @@
 
           let leadAngle = 0;
           if (motion === 'alt-cols' || motion === 'alt-rows') {
-            const bandWidth = 2 * circles[1].radius;
-            const band = Math.round((motion === 'alt-cols' ? cx - centerX : cy - centerY) / bandWidth);
-            leadAngle = (band % 2 === 0 ? Math.PI : 0) + (motion === 'alt-rows' ? Math.PI / 2 : 0);
+            leadAngle = alternatingRimAngle(motion, cx - centerX, cy - centerY, bandWidth);
           } else if (i === 0) {
             // Central anchor circle: rotary motions map cleanly to cardinal/radial symmetry
             if (motion === 'cw') leadAngle = 0;
@@ -1213,12 +1278,8 @@
             leadAngle = theta + Math.PI;
           } else if (motion === 'outward') {
             leadAngle = theta;
-          } else if (motion === 'stretch-v') {
-            // Global vertical stretch / horizontal compression vector field: (-cos θ, +sin θ)
-            leadAngle = Math.atan2(Math.sin(theta), -Math.cos(theta));
-          } else if (motion === 'stretch-h') {
-            // Global horizontal stretch / vertical compression vector field: (+cos θ, -sin θ)
-            leadAngle = Math.atan2(-Math.sin(theta), Math.cos(theta));
+          } else if (motion === 'stretch-v' || motion === 'stretch-h') {
+            leadAngle = stretchRimAngle(motion, Math.cos(theta), Math.sin(theta));
           } else if (rimMotion in DIRECTION_ANGLES) {
             leadAngle = DIRECTION_ANGLES[rimMotion];
           }
@@ -1241,8 +1302,14 @@
         }
 
         state.cachedSpiralKey = key;
+        state.cachedSpiralBandWidth = bandWidth;
         state.cachedSpiralNodes = nodes;
         return nodes;
+      }
+
+      function appendCircleArc(node, start, end) {
+        ctx.moveTo(node.cx + Math.cos(start) * node.arcRadius, node.cy + Math.sin(start) * node.arcRadius);
+        ctx.arc(node.cx, node.cy, node.arcRadius, start, end);
       }
 
       function drawCircleAxis(node, angle, color) {
@@ -1250,14 +1317,39 @@
         ctx.lineWidth = node.rimThickness;
         ctx.beginPath();
         for (const oppositeAngle of [angle, angle + Math.PI]) {
-          const start = oppositeAngle - node.quarterSpan;
-          ctx.moveTo(node.cx + Math.cos(start) * node.arcRadius, node.cy + Math.sin(start) * node.arcRadius);
-          ctx.arc(node.cx, node.cy, node.arcRadius, start, oppositeAngle + node.quarterSpan);
+          appendCircleArc(node, oppositeAngle - node.quarterSpan, oppositeAngle + node.quarterSpan);
         }
         ctx.stroke();
       }
 
-      function drawConcentricCircleField(centerX, centerY, maxRadius) {
+      function drawStretchCenter(node, motion, q, angle) {
+        const tall = motion === 'stretch-v';
+        drawCircleAxis(node, angle, tall ? q.leadHex : q.trailHex);
+        drawCircleAxis(node, angle - Math.PI / 2, tall ? q.trailHex : q.leadHex);
+      }
+
+      function drawRotatedCircleRims(nodes, centerX, centerY, rotation, q) {
+        const motion = state.motion;
+        const stretch = motion === 'stretch-v' || motion === 'stretch-h';
+        if (stretch) drawStretchCenter(nodes[0], motion, q, rotation.angle);
+
+        const start = stretch ? 1 : 0;
+        const angles = nodes.map(node =>
+          rotatedRimAngle(motion, node.cx - centerX, node.cy - centerY, state.cachedSpiralBandWidth, rotation));
+        ctx.lineWidth = nodes[start].rimThickness;
+        for (const [color, offset] of [[q.trailHex, Math.PI], [q.leadHex, 0]]) {
+          ctx.strokeStyle = color;
+          ctx.beginPath();
+          for (let i = start; i < nodes.length; i++) {
+            if (angles[i] === null) continue;
+            const angle = angles[i] + offset;
+            appendCircleArc(nodes[i], angle - DIRECTIONAL_RIM_HALF_SPAN, angle + DIRECTIONAL_RIM_HALF_SPAN);
+          }
+          ctx.stroke();
+        }
+      }
+
+      function drawConcentricCircleField(centerX, centerY, maxRadius, rotation) {
         const q = evalUnifiedQuadrature();
         const motion = state.motion;
 
@@ -1283,16 +1375,10 @@
         ctx.fill();
 
         ctx.lineCap = 'butt';
-        if (motion === 'stretch-v' || motion === 'stretch-h') {
-          // Central anchor circle gets local vertical/horizontal stretch arcs
-          const cNode = nodes[0];
-          if (cNode) {
-            const hColor = motion === 'stretch-v' ? q.leadHex : q.trailHex;
-            const vColor = motion === 'stretch-v' ? q.trailHex : q.leadHex;
-
-            drawCircleAxis(cNode, 0, hColor);
-            drawCircleAxis(cNode, -Math.PI / 2, vColor);
-          }
+        if (rotation) {
+          drawRotatedCircleRims(nodes, centerX, centerY, rotation, q);
+        } else if (motion === 'stretch-v' || motion === 'stretch-h') {
+          drawStretchCenter(nodes[0], motion, q, 0);
 
           // Outer spiral circles follow the global hyperbolic stretch velocity field
           ctx.strokeStyle = q.trailHex;
@@ -1385,7 +1471,31 @@
         ctx.stroke();
       }
 
-      function drawCheckerboard(originX, originY, boardSize, mirrorBothAxes, centerX, centerY) {
+      function drawRotatedTileStretch(x, y, w, h, t, horizontalColor, verticalColor, rotation) {
+        const extent = Math.hypot(w, h);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.rect(x + t, y + t, w - 2 * t, h - 2 * t);
+        ctx.clip('evenodd');
+        ctx.fillStyle = horizontalColor;
+        ctx.fillRect(x, y, w, h);
+
+        ctx.translate(x + w / 2, y + h / 2);
+        ctx.rotate(rotation.angle);
+        ctx.fillStyle = verticalColor;
+        ctx.beginPath();
+        for (const direction of [-1, 1]) {
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-extent, direction * extent);
+          ctx.lineTo(extent, direction * extent);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawCheckerboard(originX, originY, boardSize, mirrorBothAxes, centerX, centerY, rotation) {
         const n = state.gridCount;
         const cellSize = boardSize / n;
         const q = evalUnifiedQuadrature();
@@ -1425,27 +1535,39 @@
             ctx.fillRect(x, y, w, h);
 
             let tileSide = baseSide;
-            if (axisMotion) {
+            if (rotation && axisMotion) {
+              const angle = rotatedRimAngle(state.motion, x + w / 2 - centerX, y + h / 2 - centerY, cellSize, rotation);
+              tileSide = angle === null ? null : compassSide(angle);
+            } else if (axisMotion) {
               tileSide = axisDirection(axisMotion, x + w / 2 - centerX, y + h / 2 - centerY);
-              if (!tileSide) continue;
             } else if (['cw', 'ccw', 'inward', 'outward'].includes(baseSide)) {
               const theta = Math.atan2(row + 0.5 - n / 2, col + 0.5 - n / 2);
               const offset = {cw: Math.PI / 2, ccw: -Math.PI / 2, inward: Math.PI, outward: 0}[baseSide];
-              const sector = (Math.round((theta + offset) / (Math.PI / 4)) + 8) % 8;
-              tileSide = ['right', 'bottom-right', 'bottom', 'bottom-left', 'left', 'top-left', 'top', 'top-right'][sector];
+              tileSide = compassSide(theta + offset);
             } else if (baseSide === 'alt-cols') {
-              tileSide = (sourceCol % 2 === 0) ? 'left' : 'right';
-              if (mirrorBothAxes) tileSide = OPPOSITE_EDGES[tileSide];
+              if (rotation) tileSide = rotatedCheckerBandSide(baseSide, row, col, n, mirrorBothAxes, rotation);
+              else {
+                tileSide = (sourceCol % 2 === 0) ? 'left' : 'right';
+                if (mirrorBothAxes) tileSide = OPPOSITE_EDGES[tileSide];
+              }
             } else if (baseSide === 'alt-rows') {
-              tileSide = (sourceRow % 2 === 0) ? 'top' : 'bottom';
-              if (mirrorBothAxes) tileSide = OPPOSITE_EDGES[tileSide];
+              if (rotation) tileSide = rotatedCheckerBandSide(baseSide, row, col, n, mirrorBothAxes, rotation);
+              else {
+                tileSide = (sourceRow % 2 === 0) ? 'top' : 'bottom';
+                if (mirrorBothAxes) tileSide = OPPOSITE_EDGES[tileSide];
+              }
             }
+            if (!tileSide) continue;
 
             if (tileSide === 'stretch-v' || tileSide === 'stretch-h') {
               const horizontalColor = tileSide === 'stretch-v' ? q.leadHex : q.trailHex;
               const verticalColor = tileSide === 'stretch-v' ? q.trailHex : q.leadHex;
-              drawOppositeEdgeStrips('left', x, y, w, h, t, horizontalColor);
-              drawOppositeEdgeStrips('top', x, y, w, h, t, verticalColor);
+              if (rotation) {
+                drawRotatedTileStretch(x, y, w, h, t, horizontalColor, verticalColor, rotation);
+              } else {
+                drawOppositeEdgeStrips('left', x, y, w, h, t, horizontalColor);
+                drawOppositeEdgeStrips('top', x, y, w, h, t, verticalColor);
+              }
             } else {
               const oppositeSide = OPPOSITE_EDGES[tileSide] || null;
               if (oppositeSide) {
@@ -1468,10 +1590,13 @@
 
         const centerX = width / 2;
         const centerY = height / 2;
+        const angle = state.axisAngle;
+        const rotation = state.rotateAxis && angle !== 0 && canRotateAxis(state.motion)
+          ? { angle, cos: Math.cos(angle), sin: Math.sin(angle) } : null;
 
         if (state.geometry !== 'checkerboard') {
           const maxRadius = Math.min(width, height) * 0.46;
-          const centerRadius = drawConcentricCircleField(centerX, centerY, maxRadius);
+          const centerRadius = drawConcentricCircleField(centerX, centerY, maxRadius, rotation);
 
           if (state.showPins) {
             ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
@@ -1502,8 +1627,8 @@
 
           const rightX = startX + boardSize + gap;
           const bottomY = startY + boardSize;
-          drawCheckerboard(startX, startY, boardSize, false, centerX, centerY);
-          drawCheckerboard(rightX, startY, boardSize, true, centerX, centerY);
+          drawCheckerboard(startX, startY, boardSize, false, centerX, centerY, rotation);
+          drawCheckerboard(rightX, startY, boardSize, true, centerX, centerY, rotation);
           drawReferencePins([
             [startX, startY], [startX + boardSize, startY],
             [startX, bottomY], [startX + boardSize, bottomY],
@@ -1518,6 +1643,7 @@
         state.lastFrameTime = now;
 
         if (state.isPlaying) {
+          advanceAxis(dtMs);
           if (state.smoothWave) {
             const omega = Math.PI * 2 * state.cycleHz;
             state.phaseTheta += omega * (dtMs / 1000);
@@ -1569,6 +1695,12 @@
         state.geometry = geometryMode.value;
         if (state.geometry === 'spiral') state.ringCount = Math.max(34, state.ringCount);
         updateGeometryControls();
+      });
+
+      rotateAxisToggle.addEventListener('change', () => {
+        state.rotateAxis = rotateAxisToggle.checked;
+        state.axisAngle = 0;
+        state.needsRender = true;
       });
 
       whorlSize.addEventListener('change', () => {
@@ -1755,6 +1887,7 @@
         state.isPlaying = false;
         state.totalBeats += 1;
         state.phaseTheta = state.totalBeats * (Math.PI / 2);
+        advanceAxis(1000 / (state.cycleHz * 4));
         updateUI(false);
         state.needsRender = true;
       });
