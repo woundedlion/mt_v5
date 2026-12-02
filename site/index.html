@@ -63,6 +63,9 @@
       font-size: 1.125rem;
       line-height: 1;
     }
+    #rotateAxisControl {
+      min-height: 44px;
+    }
     #desktopMotionSlot[hidden] {
       display: none;
     }
@@ -80,7 +83,7 @@
       #canvasContainer {
         flex: none;
         min-height: 0;
-        height: min(calc(100vw - 2rem), clamp(132px, calc(100svh - 330px), 440px));
+        height: min(calc(100vw - 2rem), clamp(132px, calc(100svh - 374px), 440px));
       }
       #mobileMotionSlot #motionPanel {
         gap: .375rem;
@@ -93,7 +96,7 @@
         display: none;
       }
     }
-    @media (min-width: 640px) and (max-width: 1023px) and (max-height: 500px) {
+    @media (min-width: 568px) and (max-width: 1023px) and (max-height: 500px) {
       #labHeader {
         padding-block: .5rem;
       }
@@ -104,7 +107,7 @@
         padding-block: .5rem;
       }
       #canvasContainer {
-        height: clamp(100px, calc(100svh - 255px), 275px);
+        height: clamp(28px, calc(100svh - 296px), 275px);
       }
       #mobileMotionSlot #ringMotionControls {
         grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -283,6 +286,11 @@
             </button>
           </div>
 
+          <label id="rotateAxisControl" class="text-xs text-zinc-300 flex items-center gap-2" title="Available for axis, Tall, Short, and alternating motions">
+            <input id="rotateAxisToggle" type="checkbox" disabled>
+            Rotate Axis
+          </label>
+
           <div class="h-px bg-zinc-800 my-0.5"></div>
           <div class="flex flex-col gap-1.5">
             <label for="geometryMode" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Stimulus Geometry</label>
@@ -319,10 +327,6 @@
           </label>
           <label id="angleControl" hidden class="text-xs text-zinc-300">Rotation per step (degrees)
             <input id="turnDegrees" type="number" min="-360" max="360" step="any" value="27.5" class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-3 py-2 text-sm text-zinc-100">
-          </label>
-          <label class="text-xs text-zinc-300 flex items-center gap-2" title="Available for axis, Tall, Short, and alternating motions">
-            <input id="rotateAxisToggle" type="checkbox" disabled>
-            Rotate Axis
           </label>
         </div>
       </div>
@@ -1618,7 +1622,8 @@
 
           const maxBoardW = (width - padX * 2 - gap) / 2;
           const maxBoardH = height - padY * 2;
-          const rawSize = Math.max(64, Math.min(maxBoardW, maxBoardH));
+          const visibleBoardH = Math.max(state.gridCount, height - 4);
+          const rawSize = Math.min(visibleBoardH, Math.max(64, Math.min(maxBoardW, maxBoardH)));
           const boardSize = Math.floor(rawSize / state.gridCount) * state.gridCount;
 
           const totalSpan = boardSize * 2 + gap;
